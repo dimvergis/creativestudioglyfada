@@ -47,8 +47,8 @@
 <!-- Geo -->
 <meta name="geo.region" content="GR-A1">
 <meta name="geo.placename" content="Glyfada, Athens">
-<meta name="geo.position" content="37.8816091;23.7587716">
-<meta name="ICBM" content="37.8816091, 23.7587716">
+<meta name="geo.position" content="37.8815833;23.7587222">
+<meta name="ICBM" content="37.8815833, 23.7587222">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,7 +168,7 @@
     font-size: 11px; font-weight: 700; letter-spacing: 1px;
     transition: all 0.2s;
   }
-  .icon-btn:hover { border-color: var(--green); color: var(--green-dark); }
+  @media (hover: hover) { .icon-btn:hover { border-color: var(--green); color: var(--green-dark); } }
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-sun, .lang-en { display: none; }
   :root[data-theme="dark"] .icon-sun { display: block; }
@@ -200,6 +200,9 @@
   }
   html[data-theme="dark"] .mobile-menu { background: #2a2a2a !important; border-left-color: #000 !important; box-shadow: none !important; }
   .mobile-menu.open { right: 0; }
+  .menu-pinned { position: fixed; top: 20px; z-index: 160; display: none; }
+  .mobile-menu.open .menu-pinned { display: flex; }
+  .mobile-menu:not(.open) .mobile-menu-close { display: none; }
   .mobile-menu-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
     backdrop-filter: blur(4px);
@@ -240,20 +243,6 @@
   }
   .mobile-menu .nav-cta { display: flex; justify-content: center; background: var(--green); color: #1a1a1a; }
   .mobile-menu .nav-cta:hover { background: var(--green-dark); color: #1a1a1a; }
-  .mobile-menu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .menu-toggle {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 11px 12px; border-radius: 999px;
-    border: 1px solid var(--border); background: transparent;
-    color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600;
-    cursor: pointer; transition: border-color 0.2s, color 0.2s;
-  }
-  html[data-theme="dark"] .menu-toggle { border-color: #444; }
-  @media (hover: hover) { .menu-toggle:hover { border-color: var(--green); color: var(--green-dark); } }
-  .menu-toggle svg { width: 16px; height: 16px; }
-  .menu-toggle .t-dark, .menu-toggle .icon-sun { display: none; }
-  html[data-theme="dark"] .menu-toggle .t-light, html[data-theme="dark"] .menu-toggle .icon-moon { display: none; }
-  html[data-theme="dark"] .menu-toggle .t-dark, html[data-theme="dark"] .menu-toggle .icon-sun { display: inline; }
 
   /* LOCATION */
   .location-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: stretch; }
@@ -845,6 +834,14 @@
   </svg>
 </button>
 <aside class="mobile-menu" id="mobileMenu">
+  <button class="icon-btn menu-pinned" id="menuLangToggle" aria-label="Switch language">
+    <span class="lang-el">EN</span>
+    <span class="lang-en">ΕΛ</span>
+  </button>
+  <button class="icon-btn menu-pinned" id="menuThemeToggle" aria-label="Toggle theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
   </button>
@@ -860,16 +857,6 @@
     <a href="#" onclick="openModal('rulesModal');closeMobileMenu();return false;" data-i18n="footer.rules">Studio Rules</a>
   </nav>
   <div class="mobile-menu-footer">
-    <div class="mobile-menu-row">
-      <button class="menu-toggle" id="menuLangToggle" aria-label="Switch language">
-        <span class="lang-el">English</span><span class="lang-en">Ελληνικά</span>
-      </button>
-      <button class="menu-toggle" id="menuThemeToggle" aria-label="Toggle theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <span class="t-light" data-i18n="menu.dark">Dark</span><span class="t-dark" data-i18n="menu.light">Light</span>
-      </button>
-    </div>
     <a href="tel:+302109627575" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
     <div class="mobile-menu-contact">
       <a href="tel:+302109627575">+30 210 962 7575</a>
@@ -1729,7 +1716,24 @@
   const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
   const mobileMenuClose = document.getElementById('mobileMenuClose');
 
+  const menuLang = document.getElementById('menuLangToggle');
+  const menuTheme = document.getElementById('menuThemeToggle');
+  function pinMenuButtons() {
+    // Place the menu's EN / theme / close buttons exactly where the header's EN / theme / burger sit
+    const pairs = [[langToggle, menuLang], [themeToggle, menuTheme], [burgerBtn, mobileMenuClose]];
+    pairs.forEach(([src, dst]) => {
+      const r = src.getBoundingClientRect();
+      dst.style.position = 'fixed';
+      dst.style.left = r.left + 'px';
+      dst.style.top = r.top + 'px';
+      dst.style.right = 'auto';
+      dst.style.width = r.width + 'px';
+      dst.style.height = r.height + 'px';
+    });
+  }
   function openMobileMenu() {
+    navEl.classList.remove('nav-hidden');
+    pinMenuButtons();
     mobileMenu.classList.add('open');
     mobileMenuOverlay.classList.add('open');
     burgerBtn.classList.add('open');
@@ -1742,6 +1746,7 @@
     document.body.style.overflow = '';
   };
   burgerBtn.addEventListener('click', openMobileMenu);
+  window.addEventListener('resize', () => { if (mobileMenu.classList.contains('open')) pinMenuButtons(); });
   mobileMenuClose.addEventListener('click', closeMobileMenu);
   mobileMenuOverlay.addEventListener('click', closeMobileMenu);
   // Close on link click
@@ -1837,8 +1842,8 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 37.8816091,
-    "longitude": 23.7587716
+    "latitude": 37.8815833,
+    "longitude": 23.7587222
   },
   "openingHoursSpecification": [
     {
