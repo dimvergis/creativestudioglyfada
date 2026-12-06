@@ -268,21 +268,8 @@
     filter: grayscale(1) contrast(1.08) brightness(1.03);
   }
   html[data-theme="dark"] .map-wrap iframe { filter: grayscale(1) invert(0.92) contrast(0.92) brightness(0.95); }
-  .map-link { position: absolute; inset: 0; z-index: 2; display: block; }
-  .map-pin {
-    position: absolute; left: 50%; top: 50%; z-index: 3; pointer-events: none;
-    width: 44px; height: 56px; transform: translate(-50%, -100%);
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
-  }
-  .map-pulse {
-    position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none;
-    width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-    background: var(--green); opacity: 0.6;
-    animation: mapPulse 2s ease-out infinite;
-  }
-  @keyframes mapPulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
   .map-badge {
-    position: absolute; left: 16px; bottom: 16px; z-index: 3; pointer-events: none;
+    position: absolute; left: 16px; bottom: 16px; z-index: 3; text-decoration: none;
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--green); color: #1a1a1a;
     font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px;
@@ -1342,7 +1329,7 @@
   <div class="container">
     <span class="eyebrow" data-i18n="loc.eyebrow">Πού βρισκόμαστε</span>
     <h2 class="section-title" data-i18n="loc.title">Στην καρδιά της Γλυφάδας.</h2>
-    <p class="section-lead" data-i18n="loc.lead">Πάτα στον χάρτη για οδηγίες μέσω Google Maps.</p>
+    <p class="section-lead" data-i18n="loc.lead">Θα μας βρεις στην Ανδρέα Παπανδρέου 129, στη Γλυφάδα.</p>
     <div class="location-grid">
       <div class="location-info">
         <div>
@@ -1360,11 +1347,8 @@
         <a href="https://maps.app.goo.gl/D8sviNrnTe1xVb4f8" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="loc.directions">Οδηγίες πλοήγησης</a>
       </div>
       <div class="map-wrap">
-        <iframe src="https://maps.google.com/maps?q=Creative+Studio+Glyfada,+%CE%91%CE%BD%CE%B4%CF%81%CE%AD%CE%B1+%CE%A0%CE%B1%CF%80%CE%B1%CE%BD%CE%B4%CF%81%CE%AD%CE%BF%CF%85+129,+%CE%93%CE%BB%CF%85%CF%86%CE%AC%CE%B4%CE%B1&amp;z=16&amp;hl=el&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Χάρτης — Creative Studio Glyfada" tabindex="-1" aria-hidden="true"></iframe>
-        <a class="map-link" href="https://maps.app.goo.gl/D8sviNrnTe1xVb4f8" target="_blank" rel="noopener" aria-label="Οδηγίες προς Creative Studio Glyfada στο Google Maps"></a>
-        <span class="map-pulse"></span>
-        <svg class="map-pin" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 0C9.85 0 0 9.85 0 22c0 16.5 22 34 22 34s22-17.5 22-34C44 9.85 34.15 0 22 0z" fill="#3DDC97"/><circle cx="22" cy="21" r="8" fill="#0e0e0e"/></svg>
-        <span class="map-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg><span data-i18n="loc.tap">Πάτα για οδηγίες</span></span>
+        <iframe src="https://maps.google.com/maps?q=Creative+Studio+Glyfada,+%CE%91%CE%BD%CE%B4%CF%81%CE%AD%CE%B1+%CE%A0%CE%B1%CF%80%CE%B1%CE%BD%CE%B4%CF%81%CE%AD%CE%BF%CF%85+129,+%CE%93%CE%BB%CF%85%CF%86%CE%AC%CE%B4%CE%B1&amp;z=16&amp;hl=el&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Χάρτης — Creative Studio Glyfada"></iframe>
+        <a class="map-badge" href="https://maps.app.goo.gl/D8sviNrnTe1xVb4f8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg><span data-i18n="loc.tap">Οδηγίες</span></a>
       </div>
     </div>
   </div>
@@ -1496,10 +1480,10 @@
       "nav.equipment": "Equipment", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.book": "Book", "nav.location": "Location",
       "menu.dark": "Dark", "menu.light": "Light",
       "loc.eyebrow": "Find us", "loc.title": "In the heart of Glyfada.",
-      "loc.lead": "Tap the map for directions in Google Maps.",
+      "loc.lead": "You'll find us at 129 Andrea Papandreou, Glyfada.",
       "loc.addressLabel": "Address", "loc.address": "129 Andrea Papandreou<br>Glyfada",
       "loc.floorsLabel": "Floors", "loc.floors": "Studio: 1st floor<br>Daylight: 3rd floor",
-      "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Tap for directions",
+      "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Directions",
       "hero.eyebrow": "Photography Studio · Glyfada", "hero.title": "Two spaces.<br>One <em>aesthetic</em>.",
       "hero.lead": "Indoor studio space with full equipment and an outdoor daylight terrace with Cycladic aesthetic — in the heart of Glyfada.",
       "hero.cta1": "See pricing", "hero.cta2": "Our spaces",
