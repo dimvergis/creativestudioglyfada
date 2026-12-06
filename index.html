@@ -106,14 +106,12 @@
 
   /* NAV */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    position: sticky; top: 0; z-index: 100;
     background: var(--nav-bg); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     transition: transform 0.3s ease;
   }
   nav.nav-hidden { transform: translateY(-100%); }
-  body { padding-top: 70px; }
-  @media (max-width: 540px) { body { padding-top: 60px; } }
 
   /* BACK TO TOP */
   .back-to-top {
