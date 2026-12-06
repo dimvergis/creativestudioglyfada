@@ -197,7 +197,7 @@
     overflow-y: auto;
     display: flex; flex-direction: column;
   }
-  :root[data-theme="dark"] .mobile-menu { background: #121212; border-left-color: #222; }
+  :root[data-theme="dark"] .mobile-menu { background: #2a2a2a; border-left-color: #000; }
   .mobile-menu.open { right: 0; }
   .mobile-menu-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -223,7 +223,7 @@
     -webkit-tap-highlight-color: transparent;
     background: transparent;
   }
-  :root[data-theme="dark"] .mobile-menu-links a { border-bottom-color: rgba(255,255,255,0.08); }
+  :root[data-theme="dark"] .mobile-menu-links a { border-bottom-color: #000; }
   .mobile-menu-links a:hover,
   .mobile-menu-links a:active,
   .mobile-menu-links a:focus { color: var(--green-dark); background: transparent; outline: none; }
@@ -1672,26 +1672,25 @@
   const navEl = document.querySelector('nav');
   const backToTop = document.getElementById('backToTop');
   let lastScrollY = window.scrollY;
-  let scrollTicking = false;
-  function onScroll() {
+  window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    // Hide nav when scrolling down past 100px; show when scrolling up
-    if (y > 100 && y > lastScrollY) {
+    const delta = y - lastScrollY;
+    // Ignore tiny scroll movements to avoid flicker
+    if (Math.abs(delta) < 4) return;
+    if (y <= 80) {
+      // Near top: always show
+      navEl.classList.remove('nav-hidden');
+    } else if (delta > 0) {
+      // Scrolling down: hide
       navEl.classList.add('nav-hidden');
     } else {
+      // Scrolling up: show
       navEl.classList.remove('nav-hidden');
     }
     // Back-to-top visible after 400px
     if (y > 400) backToTop.classList.add('visible');
     else backToTop.classList.remove('visible');
     lastScrollY = y;
-    scrollTicking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
-      requestAnimationFrame(onScroll);
-      scrollTicking = true;
-    }
   }, { passive: true });
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
