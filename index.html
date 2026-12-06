@@ -238,7 +238,68 @@
   .mobile-menu-row {
     display: flex; gap: 10px; align-items: center;
   }
-  .mobile-menu .nav-cta { display: flex; justify-content: center; }
+  .mobile-menu .nav-cta { display: flex; justify-content: center; background: var(--green); color: #1a1a1a; }
+  .mobile-menu .nav-cta:hover { background: var(--green-dark); color: #1a1a1a; }
+  .mobile-menu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menu-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  html[data-theme="dark"] .menu-toggle { border-color: #444; }
+  @media (hover: hover) { .menu-toggle:hover { border-color: var(--green); color: var(--green-dark); } }
+  .menu-toggle svg { width: 16px; height: 16px; }
+  .menu-toggle .t-dark, .menu-toggle .icon-sun { display: none; }
+  html[data-theme="dark"] .menu-toggle .t-light, html[data-theme="dark"] .menu-toggle .icon-moon { display: none; }
+  html[data-theme="dark"] .menu-toggle .t-dark, html[data-theme="dark"] .menu-toggle .icon-sun { display: inline; }
+
+  /* LOCATION */
+  .location-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: stretch; }
+  @media (max-width: 860px) { .location-grid { grid-template-columns: 1fr; } }
+  .location-info {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 32px 28px; display: flex; flex-direction: column; gap: 22px;
+  }
+  .location-info h4 {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green-dark); margin-bottom: 6px;
+  }
+  html[data-theme="dark"] .location-info h4 { color: var(--green); }
+  .location-info p { font-size: 16px; line-height: 1.6; color: var(--text); }
+  .location-info .btn { align-self: flex-start; margin-top: auto; }
+  .map-wrap {
+    position: relative; border-radius: 20px; overflow: hidden;
+    min-height: 380px; border: 1px solid var(--border); background: #e9e9e9;
+  }
+  html[data-theme="dark"] .map-wrap { background: #1a1a1a; }
+  .map-wrap iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    filter: grayscale(1) contrast(1.08) brightness(1.03);
+  }
+  html[data-theme="dark"] .map-wrap iframe { filter: grayscale(1) invert(0.92) contrast(0.92) brightness(0.95); }
+  .map-link { position: absolute; inset: 0; z-index: 2; display: block; }
+  .map-pin {
+    position: absolute; left: 50%; top: 50%; z-index: 3; pointer-events: none;
+    width: 44px; height: 56px; transform: translate(-50%, -100%);
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+  .map-pulse {
+    position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none;
+    width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: var(--green); opacity: 0.6;
+    animation: mapPulse 2s ease-out infinite;
+  }
+  @keyframes mapPulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
+  .map-badge {
+    position: absolute; left: 16px; bottom: 16px; z-index: 3; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: #1a1a1a;
+    font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .map-badge svg { width: 16px; height: 16px; }
   .mobile-menu-contact {
     font-size: 13px; color: var(--text-muted); line-height: 1.6;
   }
@@ -745,6 +806,7 @@
         <a href="#equipment" data-i18n="nav.equipment">Εξοπλισμός</a>
         <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#location" data-i18n="nav.location">Τοποθεσία</a>
       </div>
       <button class="icon-btn" id="langToggle" aria-label="Switch language">
         <span class="lang-el">EN</span>
@@ -793,10 +855,21 @@
     <a href="#equipment" data-i18n="nav.equipment">Εξοπλισμός</a>
     <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
     <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a href="#location" data-i18n="nav.location">Τοποθεσία</a>
     <a href="#" onclick="openModal('aboutModal');closeMobileMenu();return false;" data-i18n="footer.about">About us</a>
     <a href="#" onclick="openModal('rulesModal');closeMobileMenu();return false;" data-i18n="footer.rules">Studio Rules</a>
   </nav>
   <div class="mobile-menu-footer">
+    <div class="mobile-menu-row">
+      <button class="menu-toggle" id="menuLangToggle" aria-label="Switch language">
+        <span class="lang-el">English</span><span class="lang-en">Ελληνικά</span>
+      </button>
+      <button class="menu-toggle" id="menuThemeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <span class="t-light" data-i18n="menu.dark">Dark</span><span class="t-dark" data-i18n="menu.light">Light</span>
+      </button>
+    </div>
     <a href="tel:+302109627575" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
     <div class="mobile-menu-contact">
       <a href="tel:+302109627575">+30 210 962 7575</a>
@@ -1277,6 +1350,39 @@
   </div>
 </section>
 
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="container">
+    <span class="eyebrow" data-i18n="loc.eyebrow">Πού βρισκόμαστε</span>
+    <h2 class="section-title" data-i18n="loc.title">Στην καρδιά της Γλυφάδας.</h2>
+    <p class="section-lead" data-i18n="loc.lead">Πάτα στον χάρτη για οδηγίες μέσω Google Maps.</p>
+    <div class="location-grid">
+      <div class="location-info">
+        <div>
+          <h4 data-i18n="loc.addressLabel">Διεύθυνση</h4>
+          <p data-i18n-html="loc.address">Ανδρέα Παπανδρέου 129<br>Γλυφάδα</p>
+        </div>
+        <div>
+          <h4 data-i18n="loc.floorsLabel">Όροφοι</h4>
+          <p data-i18n-html="loc.floors">Studio: 1ος όροφος<br>Daylight: 3ος όροφος</p>
+        </div>
+        <div>
+          <h4 data-i18n="loc.contactLabel">Επικοινωνία</h4>
+          <p><a href="tel:+302109627575" style="color: inherit; text-decoration: none;">+30 210 962 7575</a></p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%CE%91%CE%BD%CE%B4%CF%81%CE%AD%CE%B1+%CE%A0%CE%B1%CF%80%CE%B1%CE%BD%CE%B4%CF%81%CE%AD%CE%BF%CF%85+129%2C+%CE%93%CE%BB%CF%85%CF%86%CE%AC%CE%B4%CE%B1&amp;travelmode=driving" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="loc.directions">Οδηγίες πλοήγησης</a>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=37.8816091,23.7587716&amp;z=16&amp;hl=el&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Χάρτης — Creative Studio Glyfada" tabindex="-1" aria-hidden="true"></iframe>
+        <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%CE%91%CE%BD%CE%B4%CF%81%CE%AD%CE%B1+%CE%A0%CE%B1%CF%80%CE%B1%CE%BD%CE%B4%CF%81%CE%AD%CE%BF%CF%85+129%2C+%CE%93%CE%BB%CF%85%CF%86%CE%AC%CE%B4%CE%B1&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Οδηγίες προς Creative Studio Glyfada στο Google Maps"></a>
+        <span class="map-pulse"></span>
+        <svg class="map-pin" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 0C9.85 0 0 9.85 0 22c0 16.5 22 34 22 34s22-17.5 22-34C44 9.85 34.15 0 22 0z" fill="#3DDC97"/><circle cx="22" cy="21" r="8" fill="#0e0e0e"/></svg>
+        <span class="map-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg><span data-i18n="loc.tap">Πάτα για οδηγίες</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section" id="contact">
   <div class="container">
@@ -1400,7 +1506,13 @@
   const i18n = {
     en: {
       "nav.spaces": "Spaces", "nav.gallery": "Gallery", "nav.pricing": "Pricing",
-      "nav.equipment": "Equipment", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.book": "Book",
+      "nav.equipment": "Equipment", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.book": "Book", "nav.location": "Location",
+      "menu.dark": "Dark", "menu.light": "Light",
+      "loc.eyebrow": "Find us", "loc.title": "In the heart of Glyfada.",
+      "loc.lead": "Tap the map for directions in Google Maps.",
+      "loc.addressLabel": "Address", "loc.address": "129 Andrea Papandreou<br>Glyfada",
+      "loc.floorsLabel": "Floors", "loc.floors": "Studio: 1st floor<br>Daylight: 3rd floor",
+      "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Tap for directions",
       "hero.eyebrow": "Photography Studio · Glyfada", "hero.title": "Two spaces.<br>One <em>aesthetic</em>.",
       "hero.lead": "Indoor studio space with full equipment and an outdoor daylight terrace with Cycladic aesthetic — in the heart of Glyfada.",
       "hero.cta1": "See pricing", "hero.cta2": "Our spaces",
@@ -1530,21 +1642,24 @@
     if (savedLang === 'en') { root.setAttribute('data-lang', 'en'); applyLang('en'); }
   } catch (e) {}
 
-  themeToggle.addEventListener('click', () => {
+  function toggleTheme() {
     const current = root.getAttribute('data-theme') || 'light';
     const next = current === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('csg-theme', next); } catch (e) {}
-  });
-
-  langToggle.addEventListener('click', () => {
+  }
+  function toggleLang() {
     const current = root.getAttribute('data-lang') || 'el';
     const next = current === 'el' ? 'en' : 'el';
     root.setAttribute('data-lang', next);
     applyLang(next);
     try { localStorage.setItem('csg-lang', next); } catch (e) {}
     document.documentElement.setAttribute('lang', next);
-  });
+  }
+  themeToggle.addEventListener('click', toggleTheme);
+  langToggle.addEventListener('click', toggleLang);
+  document.getElementById('menuThemeToggle').addEventListener('click', toggleTheme);
+  document.getElementById('menuLangToggle').addEventListener('click', toggleLang);
 
   function applyLang(lang) {
     // Store originals once
