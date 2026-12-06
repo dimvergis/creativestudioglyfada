@@ -170,13 +170,13 @@
     width: 320px; max-width: 85vw; height: 100vh;
     background: var(--surface); z-index: 150;
     border-left: 1px solid var(--border);
-    padding: 80px 24px 30px;
+    padding: 80px 30px 30px;
     transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
     display: flex; flex-direction: column;
-    box-shadow: -8px 0 32px rgba(0,0,0,0.3);
+    box-shadow: -8px 0 32px rgba(0,0,0,0.25);
   }
-  :root[data-theme="dark"] .mobile-menu { background: #1f1f1f; }
+  :root[data-theme="dark"] .mobile-menu { background: #1f1f1f; border-left-color: #333; }
   .mobile-menu.open { right: 0; }
   .mobile-menu-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -192,18 +192,17 @@
     color: var(--text); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
-  .mobile-menu-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; }
+  .mobile-menu-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 30px; }
   .mobile-menu-links a {
     color: var(--text); text-decoration: none;
-    font-size: 17px; font-weight: 500;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--surface-alt);
-    transition: background 0.2s, color 0.2s;
+    font-size: 18px; font-weight: 500;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
   }
-  :root[data-theme="dark"] .mobile-menu-links a { background: #2a2a2a; }
-  .mobile-menu-links a:hover { color: var(--green-dark); background: var(--bg-alt); }
-  :root[data-theme="dark"] .mobile-menu-links a:hover { background: #333; color: var(--green); }
+  :root[data-theme="dark"] .mobile-menu-links a { border-bottom-color: rgba(255,255,255,0.08); }
+  .mobile-menu-links a:hover { color: var(--green-dark); }
+  :root[data-theme="dark"] .mobile-menu-links a:hover { color: var(--green); }
   .mobile-menu-footer {
     margin-top: auto;
     display: flex; flex-direction: column; gap: 14px;
@@ -231,7 +230,7 @@
     content: ''; position: absolute; inset: 0;
     background: var(--hero-overlay);
   }
-  .hero-inner { position: relative; z-index: 2; color: white; padding: 80px 0; }
+  .hero-inner { position: relative; z-index: 2; color: white; padding-top: 80px; padding-bottom: 80px; }
   .hero-eyebrow {
     display: inline-block; color: var(--green);
     font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
