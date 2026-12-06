@@ -92,7 +92,8 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  html, body { overflow-x: hidden; max-width: 100%; }
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; max-width: 100%; }
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--text);
@@ -105,18 +106,13 @@
   img { max-width: 100%; height: auto; display: block; }
 
   /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  nav.site-nav {
+    position: sticky; top: 0; z-index: 100;
     background: var(--nav-bg); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    transition: transform 0.35s ease;
-    will-change: transform;
+    transition: transform 0.3s ease;
   }
-  nav.nav-hidden { transform: translateY(-105%); }
-  /* The hero starts under the fixed nav (dark bg, nav is translucent — looks fine).
-     All other sections get margin to clear the nav so content isn't hidden. */
-  .hero { margin-top: 0; }
-  section:not(.hero), footer { scroll-margin-top: 72px; }
+  nav.site-nav.nav-hidden { transform: translateY(-105%); }
 
   /* BACK TO TOP */
   .back-to-top {
@@ -137,7 +133,7 @@
   @media (max-width: 540px) {
     .back-to-top { width: 42px; height: 42px; bottom: 18px; right: 18px; }
   }
-  nav .container {
+  nav.site-nav .container {
     display: flex; align-items: center; justify-content: space-between;
     padding: 6px 24px; gap: 16px;
   }
@@ -735,7 +731,7 @@
 </head>
 <body>
 
-<nav>
+<nav class="site-nav">
   <div class="container">
     <a href="#top" class="nav-logo" aria-label="Creative Studio Glyfada">
       <img class="logo-light" src="logo-for-light-trans.png" alt="Creative Studio Glyfada">
@@ -1667,7 +1663,7 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Nav hide on scroll down / show on scroll up
-  const navEl = document.querySelector('nav');
+  const navEl = document.querySelector('nav.site-nav');
   const backToTop = document.getElementById('backToTop');
   let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   function handleNavScroll() {
@@ -1686,8 +1682,6 @@
     lastScrollY = y;
   }
   window.addEventListener('scroll', handleNavScroll, { passive: true });
-  // Also listen for touchmove (helps on some iOS browsers)
-  window.addEventListener('touchmove', handleNavScroll, { passive: true });
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
