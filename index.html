@@ -106,9 +106,33 @@
 
   /* NAV */
   nav {
-    position: sticky; top: 0; z-index: 100;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     background: var(--nav-bg); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
+    transition: transform 0.3s ease;
+  }
+  nav.nav-hidden { transform: translateY(-100%); }
+  body { padding-top: 70px; }
+  @media (max-width: 540px) { body { padding-top: 60px; } }
+
+  /* BACK TO TOP */
+  .back-to-top {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--text); color: var(--bg);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s, background 0.2s;
+    z-index: 120;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .back-to-top:hover { background: var(--green); color: #1a1a1a; }
+  .back-to-top svg { width: 20px; height: 20px; }
+  @media (max-width: 540px) {
+    .back-to-top { width: 42px; height: 42px; bottom: 18px; right: 18px; }
   }
   nav .container {
     display: flex; align-items: center; justify-content: space-between;
@@ -174,9 +198,8 @@
     transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
     display: flex; flex-direction: column;
-    box-shadow: -8px 0 32px rgba(0,0,0,0.25);
   }
-  :root[data-theme="dark"] .mobile-menu { background: #1f1f1f; border-left-color: #333; }
+  :root[data-theme="dark"] .mobile-menu { background: #121212; border-left-color: #222; }
   .mobile-menu.open { right: 0; }
   .mobile-menu-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -199,10 +222,16 @@
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
     transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    background: transparent;
   }
   :root[data-theme="dark"] .mobile-menu-links a { border-bottom-color: rgba(255,255,255,0.08); }
-  .mobile-menu-links a:hover { color: var(--green-dark); }
-  :root[data-theme="dark"] .mobile-menu-links a:hover { color: var(--green); }
+  .mobile-menu-links a:hover,
+  .mobile-menu-links a:active,
+  .mobile-menu-links a:focus { color: var(--green-dark); background: transparent; outline: none; }
+  :root[data-theme="dark"] .mobile-menu-links a:hover,
+  :root[data-theme="dark"] .mobile-menu-links a:active,
+  :root[data-theme="dark"] .mobile-menu-links a:focus { color: var(--green); background: transparent; }
   .mobile-menu-footer {
     margin-top: auto;
     display: flex; flex-direction: column; gap: 14px;
@@ -746,6 +775,12 @@
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
 <aside class="mobile-menu" id="mobileMenu">
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -1634,6 +1669,35 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav hide on scroll down / show on scroll up
+  const navEl = document.querySelector('nav');
+  const backToTop = document.getElementById('backToTop');
+  let lastScrollY = window.scrollY;
+  let scrollTicking = false;
+  function onScroll() {
+    const y = window.scrollY;
+    // Hide nav when scrolling down past 100px; show when scrolling up
+    if (y > 100 && y > lastScrollY) {
+      navEl.classList.add('nav-hidden');
+    } else {
+      navEl.classList.remove('nav-hidden');
+    }
+    // Back-to-top visible after 400px
+    if (y > 400) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+    lastScrollY = y;
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(onScroll);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 </script>
 
 <!-- ═══════════════════════════════════════════════
