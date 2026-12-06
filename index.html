@@ -662,6 +662,8 @@
     display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px;
   }
   @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+  .footer-col { min-width: 0; overflow-wrap: anywhere; }
   .footer-col h4 {
     font-size: 11px; font-weight: 700; letter-spacing: 3px;
     color: var(--green); text-transform: uppercase; margin-bottom: 18px;
@@ -1237,13 +1239,6 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span data-i18n="faq.q3">Υπάρχει ανελκυστήρας;</span>
-          <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
-        </button>
-        <div class="faq-a" data-i18n="faq.a3">Όχι, το κτίριο δεν διαθέτει ανελκυστήρα. Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
           <span data-i18n="faq.q4">Πόσο κοστίζει ένα φόντο;</span>
           <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
@@ -1466,8 +1461,6 @@
       "faq.a1": "Basic equipment: Profoto studio flash, modifiers (softbox, octabox, beauty dish) and props. Backdrops and the photographer's assistant are charged separately.",
       "faq.q2": "Can I book half a day only?",
       "faq.a2": "For the indoor space, yes — half day (4 hours) or full day (8 hours). The outdoor (daylight) space is available as a full-day booking only.",
-      "faq.q3": "Is there an elevator?",
-      "faq.a3": "No, the building does not have an elevator. The studio is on the 1st floor and the daylight space on the 3rd.",
       "faq.q4": "How much does a backdrop cost?",
       "faq.a4": "+€30 per backdrop. We have various colors and textures — ask us which fits your project.",
       "faq.q5": "Do I need a photographer's assistant?",
@@ -1855,14 +1848,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Για τον εσωτερικό χώρο ναι — μισή μέρα (4 ώρες) ή ολόκληρη (8 ώρες). Ο εξωτερικός χώρος (daylight) διατίθεται μόνο ως ολοήμερη κράτηση."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Υπάρχει ανελκυστήρας;",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Όχι, το κτίριο δεν διαθέτει ανελκυστήρα. Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο."
       }
     },
     {
