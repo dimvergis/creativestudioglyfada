@@ -353,11 +353,14 @@
   .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   @media (max-width: 860px) { .pricing-grid { grid-template-columns: 1fr; } }
   .price-card {
-    border: 1px solid var(--border); border-radius: 20px;
-    padding: 36px 32px; background: var(--surface);
+    border-radius: 20px;
+    padding: 36px 32px;
+    background: #ffffff; color: #1a1a1a;
+    position: relative;
   }
-  .price-card.featured {
-    border-color: var(--text); background: var(--text); color: var(--bg); position: relative;
+  :root[data-theme="light"] .price-card {
+    border: 1px solid #e8e5dd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
   }
   .price-card.featured::before {
     content: 'DAYLIGHT';
@@ -368,24 +371,18 @@
   }
   .price-card h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 26px; font-weight: 500; margin-bottom: 20px; color: inherit;
+    font-size: 26px; font-weight: 500; margin-bottom: 20px;
+    color: #2fa56a;
   }
   .price-tier {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px dashed var(--border);
+    padding: 16px 0; border-bottom: 1px dashed rgba(0,0,0,0.12);
   }
-  .price-card.featured .price-tier { border-color: rgba(255,255,255,0.15); }
-  :root[data-theme="dark"] .price-card.featured .price-tier { border-color: rgba(0,0,0,0.15); }
   .price-tier:last-of-type { border-bottom: none; }
-  .tier-info strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; color: inherit; }
-  .tier-info span { font-size: 13px; color: var(--text-muted); }
-  .price-card.featured .tier-info span { color: rgba(255,255,255,0.65); }
-  :root[data-theme="dark"] .price-card.featured .tier-info span { color: rgba(0,0,0,0.55); }
-  .tier-price { font-size: 20px; font-weight: 700; white-space: nowrap; color: inherit; }
-  .price-card.featured .tier-price { color: var(--green); }
-  .price-note { font-size: 12px; color: var(--text-muted); margin-top: 18px; font-style: italic; }
-  .price-card.featured .price-note { color: rgba(255,255,255,0.7); }
-  :root[data-theme="dark"] .price-card.featured .price-note { color: rgba(0,0,0,0.6); }
+  .tier-info strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; color: #1a1a1a; }
+  .tier-info span { font-size: 13px; color: rgba(0,0,0,0.55); }
+  .tier-price { font-size: 20px; font-weight: 700; white-space: nowrap; color: #1a1a1a; }
+  .price-note { font-size: 12px; color: rgba(0,0,0,0.6); margin-top: 18px; font-style: italic; }
 
   /* ADD-ONS */
   .addons { background: var(--bg-alt); }
