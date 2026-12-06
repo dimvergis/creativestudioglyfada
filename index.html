@@ -106,12 +106,17 @@
 
   /* NAV */
   nav {
-    position: sticky; top: 0; z-index: 100;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     background: var(--nav-bg); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
+    will-change: transform;
   }
-  nav.nav-hidden { transform: translateY(-100%); }
+  nav.nav-hidden { transform: translateY(-105%); }
+  /* The hero starts under the fixed nav (dark bg, nav is translucent — looks fine).
+     All other sections get margin to clear the nav so content isn't hidden. */
+  .hero { margin-top: 0; }
+  section:not(.hero), footer { scroll-margin-top: 72px; }
 
   /* BACK TO TOP */
   .back-to-top {
@@ -197,7 +202,7 @@
     overflow-y: auto;
     display: flex; flex-direction: column;
   }
-  :root[data-theme="dark"] .mobile-menu { background: #2a2a2a; border-left-color: #000; }
+  html[data-theme="dark"] .mobile-menu { background: #2a2a2a !important; border-left-color: #000 !important; box-shadow: none !important; }
   .mobile-menu.open { right: 0; }
   .mobile-menu-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -223,13 +228,13 @@
     -webkit-tap-highlight-color: transparent;
     background: transparent;
   }
-  :root[data-theme="dark"] .mobile-menu-links a { border-bottom-color: #000; }
+  html[data-theme="dark"] .mobile-menu-links a { border-bottom-color: #000 !important; background: transparent !important; }
   .mobile-menu-links a:hover,
   .mobile-menu-links a:active,
   .mobile-menu-links a:focus { color: var(--green-dark); background: transparent; outline: none; }
-  :root[data-theme="dark"] .mobile-menu-links a:hover,
-  :root[data-theme="dark"] .mobile-menu-links a:active,
-  :root[data-theme="dark"] .mobile-menu-links a:focus { color: var(--green); background: transparent; }
+  html[data-theme="dark"] .mobile-menu-links a:hover,
+  html[data-theme="dark"] .mobile-menu-links a:active,
+  html[data-theme="dark"] .mobile-menu-links a:focus { color: var(--green) !important; background: transparent !important; }
   .mobile-menu-footer {
     margin-top: auto;
     display: flex; flex-direction: column; gap: 14px;
@@ -1664,27 +1669,25 @@
   // Nav hide on scroll down / show on scroll up
   const navEl = document.querySelector('nav');
   const backToTop = document.getElementById('backToTop');
-  let lastScrollY = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
+  let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  function handleNavScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
     const delta = y - lastScrollY;
-    // Ignore tiny scroll movements to avoid flicker
     if (Math.abs(delta) < 4) return;
     if (y <= 80) {
-      // Near top: always show
       navEl.classList.remove('nav-hidden');
     } else if (delta > 0) {
-      // Scrolling down: hide
       navEl.classList.add('nav-hidden');
     } else {
-      // Scrolling up: show
       navEl.classList.remove('nav-hidden');
     }
-    // Back-to-top visible after 400px
     if (y > 400) backToTop.classList.add('visible');
     else backToTop.classList.remove('visible');
     lastScrollY = y;
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+  // Also listen for touchmove (helps on some iOS browsers)
+  window.addEventListener('touchmove', handleNavScroll, { passive: true });
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
