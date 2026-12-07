@@ -498,6 +498,7 @@
   }
   .equip-card li:last-child { border-bottom: none; }
   .equip-card li .check { color: var(--green); flex-shrink: 0; margin-top: 2px; }
+  .equip-card .qty { font-style: normal; font-weight: 600; color: var(--text-muted); margin-left: 6px; font-size: 0.9em; }
   .equip-footnote { text-align: center; margin-top: 40px; font-size: 14px; color: var(--text-muted); }
   .equip-footnote a { color: var(--green-dark); text-decoration: none; font-weight: 600; }
   .equip-footnote a:hover { text-decoration: underline; }
@@ -1034,7 +1035,7 @@
           <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1"></circle>
         </svg>
         <h3>Modifiers</h3>
-        <p data-i18n="gallery.empty.modifiers.desc">Έρχονται σύντομα — softboxes, octaboxes, beauty dishes, diffusers &amp; grids.</p>
+        <p data-i18n="gallery.empty.modifiers.desc">Έρχονται σύντομα φωτογραφίες από τα modifiers μας.</p>
       </div>
     </div>
   </div>
@@ -1101,12 +1102,11 @@
             <circle cx="12" cy="12" r="4"></circle>
           </svg>
         </div>
-        <h3 data-i18n="equip.lighting">Φωτισμός</h3>
+        <h3 data-i18n="equip.lighting">Flash</h3>
         <ul>
-          <li><span>Profoto studio flash</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
-          <li><span data-i18n="equip.continuous">Continuous light</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
-          <li><span data-i18n="equip.stands">Light stands</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
-          <li><span>Reflectors</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Profoto 1000 <em class="qty">×2</em></span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Profoto 500 <em class="qty">×2</em></span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Profoto 250 <em class="qty">×1</em></span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
         </ul>
       </div>
       <div class="equip-card reveal">
@@ -1117,10 +1117,18 @@
         </div>
         <h3>Modifiers</h3>
         <ul>
-          <li><span>Softbox</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
-          <li><span>Octabox</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Small softbox <em class="qty">×2</em></span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Large softbox</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Profoto deep umbrella</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Profoto large umbrella</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Strip box <em class="qty">×2</em></span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Large octabox</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
           <li><span>Beauty dish</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
-          <li><span>Diffusers &amp; grids</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Large lantern</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Medium lantern</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Snoot</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Barn doors</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
+          <li><span>Zoom disc</span><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></li>
         </ul>
       </div>
       <div class="equip-card reveal">
@@ -1350,10 +1358,10 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span data-i18n="faq.q2">Μπορώ να κλείσω μόνο μισή μέρα;</span>
+          <span data-i18n="faq.q2">Μπορώ να κλείσω για 1 ώρα;</span>
           <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
-        <div class="faq-a" data-i18n="faq.a2">Για τον εσωτερικό χώρο ναι — μισή μέρα (4 ώρες) ή ολόκληρη (8 ώρες). Ο εξωτερικός χώρος (daylight) διατίθεται μόνο ως ολοήμερη κράτηση.</div>
+        <div class="faq-a" data-i18n="faq.a2">Όχι. Το studio κλείνεται για μισή μέρα (4 ώρες) ή ολόκληρη μέρα (8 ώρες). Το daylight κλείνεται μόνο για ολόκληρη μέρα.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1423,6 +1431,10 @@
         <div>
           <h4 data-i18n="loc.floorsLabel">Όροφοι</h4>
           <p data-i18n-html="loc.floors">Studio: 1ος όροφος<br>Daylight: 3ος όροφος</p>
+        </div>
+        <div>
+          <h4 data-i18n="loc.hoursLabel">Ώρες</h4>
+          <p data-i18n="loc.hours">Μόνο κατόπιν κράτησης.</p>
         </div>
         <div class="loc-parking">
           <h4 data-i18n="loc.parkingLabel">Parking</h4>
@@ -1598,7 +1610,7 @@
       "loc.lead": "You'll find us at 129 Andrea Papandreou, Glyfada.",
       "loc.addressLabel": "Address", "loc.address": "129 Andrea Papandreou<br>Glyfada",
       "loc.floorsLabel": "Floors", "loc.floors": "Studio: 1st floor<br>Daylight: 3rd floor",
-      "loc.parkingLabel": "Parking", "loc.parking": "<strong>2 spots reserved for the studio.</strong><br>Street parking nearby is easy to find too.", "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Directions",
+      "loc.hoursLabel": "Hours", "loc.hours": "By appointment only.", "loc.parkingLabel": "Parking", "loc.parking": "<strong>2 spots reserved for the studio.</strong><br>Street parking nearby is easy to find too.", "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Directions",
       "hero.eyebrow": "Photography Studio · Glyfada", "hero.title": "Studio Light<br>or <em>Day Light</em>.",
       "hero.lead": "Pick one space or combine both in a single day.",
       "hero.parking": "2 dedicated parking spots for the studio", "hero.cta1": "See pricing", "hero.cta2": "Our spaces",
@@ -1612,7 +1624,7 @@
       "gallery.title": "A look inside the studio.", "gallery.lead": "Pick a category to see the photos.",
       "gallery.tab.props": "Props", "gallery.tab.propsSun": "Props", "gallery.tab.equipment": "Equipment",
       "gallery.empty.equipment.title": "Equipment", "gallery.empty.equipment.desc": "Coming soon — photos of our equipment.",
-      "gallery.empty.modifiers.desc": "Coming soon — softboxes, octaboxes, beauty dishes, diffusers & grids.",
+      "gallery.empty.modifiers.desc": "Photos of our modifiers coming soon.",
       "pricing.eyebrow": "Pricing", "pricing.title": "Transparent rates.<br>No surprises.",
       "pricing.lead": "All prices exclude VAT (24%).",
       "pricing.card1.title": "Indoor Studio Space", "pricing.half": "Half Day", "pricing.full": "Full Day",
@@ -1629,7 +1641,7 @@
       "addons.vat": "All prices exclude VAT (24%).",
       "equip.eyebrow": "Equipment", "equip.title": "Lights, modifiers, props.",
       "equip.lead": "Whatever the shoot needs, in one place. Basic equipment is included with your booking.",
-      "equip.lighting": "Lighting", "equip.continuous": "Continuous light", "equip.stands": "Light stands",
+      "equip.lighting": "Flash",
       "equip.props.title": "Space & Props", "equip.cyclo": "White cyclorama", "equip.backdrops": "Backdrops (add-on)",
       "equip.footnote": "Need something specific for your project? <a href=\"tel:+302109627575\">Ask us</a>.",
       "light.title": "Light throughout the day.", "light.lead": "Plan your shoot around the terrace's natural light.",
@@ -1658,8 +1670,8 @@
       "faq.eyebrow": "FAQ", "faq.title": "Before you book.", "faq.lead": "Missing something? Drop us a line. We reply same day.",
       "faq.q1": "What's included in the booking?",
       "faq.a1": "Basic equipment: Profoto studio flash, modifiers (softbox, octabox, beauty dish) and props. Backdrops and the photographer's assistant are charged separately.",
-      "faq.q2": "Can I book half a day only?",
-      "faq.a2": "For the indoor space, yes — half day (4 hours) or full day (8 hours). The outdoor (daylight) space is available as a full-day booking only.",
+      "faq.q2": "Can I book for 1 hour?",
+      "faq.a2": "No. The studio is booked for half a day (4 hours) or a full day (8 hours). The daylight space is booked for a full day only.",
       "faq.q4": "How much does a backdrop cost?",
       "faq.a4": "+€30 per backdrop. We have various colors and textures — ask us which fits your project.",
       "faq.q5": "Do I need a photographer's assistant?",
@@ -1984,20 +1996,6 @@
     "latitude": 37.8815833,
     "longitude": 23.7587222
   },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:00",
-      "closes": "19:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "09:00",
-      "closes": "17:00"
-    }
-  ],
   "sameAs": [
     "https://www.instagram.com/creativestudioglyfada/",
     "https://www.facebook.com/creativestudioglyfada/",
@@ -2100,10 +2098,10 @@
     },
     {
       "@type": "Question",
-      "name": "Μπορώ να κλείσω μόνο μισή μέρα;",
+      "name": "Μπορώ να κλείσω για 1 ώρα;",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Για τον εσωτερικό χώρο ναι — μισή μέρα (4 ώρες) ή ολόκληρη (8 ώρες). Ο εξωτερικός χώρος (daylight) διατίθεται μόνο ως ολοήμερη κράτηση."
+        "text": "Όχι. Το studio κλείνεται για μισή μέρα (4 ώρες) ή ολόκληρη μέρα (8 ώρες). Το daylight κλείνεται μόνο για ολόκληρη μέρα."
       }
     },
     {
