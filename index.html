@@ -668,6 +668,26 @@
   }
   .ig-cta-handle { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
   @media (max-width: 540px) { .ig-cta { padding: 36px 20px; } }
+  .ig-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+  .ig-head .section-lead { margin-bottom: 0; max-width: 560px; }
+  .ig-follow { flex-shrink: 0; }
+  .reels-strip {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 14px) / 4);
+    gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+  @media (max-width: 860px) { .reels-strip { grid-auto-columns: 44%; gap: 10px; } }
+  @media (max-width: 540px) { .reels-strip { grid-auto-columns: 62%; } }
+  .reel {
+    position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden;
+    background: #111; scroll-snap-align: start;
+  }
+  .reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reel-badge {
+    position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(0,0,0,0.45); color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .reel-badge svg { width: 14px; height: 14px; }
   .ig-footnote { text-align: center; margin-top: 30px; font-size: 13px; color: var(--text-subtle); }
 
   /* FAQ */
@@ -1329,16 +1349,15 @@
 <!-- INSTAGRAM -->
 <section id="instagram">
   <div class="container">
-    <div class="ig-cta reveal">
-      <div class="ig-cta-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    <div class="ig-head">
+      <div>
+        <span class="eyebrow">Backstage</span>
+        <h2 class="section-title" data-i18n="ig.title">Δες τις τελευταίες δουλειές μας.</h2>
+        <p class="section-lead" data-i18n="ig.lead">Στο Instagram ανεβάζουμε τις παραγωγές που γίνονται στο studio και το backstage τους, για να δεις πώς στήνεται κάθε shoot. Κάνε follow για να τα βλέπεις πρώτος.</p>
       </div>
-      <span class="eyebrow">Instagram</span>
-      <h2 class="section-title" data-i18n="ig.title">Δες τις τελευταίες δουλειές μας.</h2>
-      <p class="section-lead" data-i18n="ig.lead">Στο Instagram ανεβάζουμε τις παραγωγές που γίνονται στο studio και το backstage τους, για να δεις πώς στήνεται κάθε shoot. Κάνε follow για να τα βλέπεις πρώτος.</p>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ig.follow">Follow στο Instagram</a>
-      <p class="ig-cta-handle">@creativestudioglyfada</p>
+      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="btn btn-primary ig-follow" data-i18n="ig.follow">Follow στο Instagram</a>
     </div>
+    <div class="reels-strip" id="reelsStrip" hidden></div>
   </div>
 </section>
 
@@ -1936,6 +1955,41 @@
       window.location.href = 'mailto:creativestudioglyfada@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
   }
+
+
+  // Backstage reels from Instagram (via csg-instagram worker)
+  (function () {
+    const strip = document.getElementById('reelsStrip');
+    if (!strip) return;
+    const API = 'https://csg-instagram.dvergis.workers.dev/reels';
+    let loaded = false;
+    const playObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); } });
+    }, { threshold: 0.5 });
+    function load() {
+      if (loaded) return; loaded = true;
+      fetch(API).then(r => r.ok ? r.json() : null).then(d => {
+        if (!d || !d.reels || !d.reels.length) return;
+        d.reels.slice(0, 8).forEach(r => {
+          const a = document.createElement('a');
+          a.className = 'reel'; a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', 'Reel στο Instagram');
+          const v = document.createElement('video');
+          v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+          if (r.poster) v.poster = r.poster;
+          v.src = r.video;
+          a.appendChild(v);
+          a.insertAdjacentHTML('beforeend', '<span class="reel-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>');
+          strip.appendChild(a);
+          playObs.observe(v);
+        });
+        strip.hidden = false;
+      }).catch(() => {});
+    }
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); near.disconnect(); } }, { rootMargin: '600px' });
+    near.observe(document.getElementById('instagram'));
+  })();
 
   // Nav hide on scroll down / show on scroll up
   const navEl = document.querySelector('nav.site-nav');
