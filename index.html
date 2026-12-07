@@ -691,6 +691,36 @@
   .btn-outline-black { background: transparent; color: #1a1a1a; border: 1.5px solid #1a1a1a; }
   .btn-outline-black:hover { background: #1a1a1a; color: white; }
 
+
+  /* BOOKING FORM */
+  .booking-form {
+    max-width: 760px; margin: 0 auto 28px; text-align: left;
+    background: #ffffff; color: #1a1a1a; border-radius: 20px; padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12); scroll-margin-top: 90px;
+  }
+  .bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .bf-grid { grid-template-columns: 1fr; } .booking-form { padding: 22px 18px; } }
+  .bf-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+  .bf-wide { grid-column: 1 / -1; }
+  .bf-field input, .bf-field select, .bf-field textarea {
+    font: inherit; font-weight: 400; font-size: 16px; color: #1a1a1a;
+    background: #f6f6f3; border: 1px solid #e2e0da; border-radius: 10px;
+    padding: 12px 14px; width: 100%; -webkit-appearance: none; appearance: none;
+  }
+  .bf-field select { background-image: linear-gradient(45deg, transparent 50%, #1a1a1a 50%), linear-gradient(135deg, #1a1a1a 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+  .bf-field input:focus, .bf-field select:focus, .bf-field textarea:focus { outline: 2px solid var(--green); border-color: transparent; }
+  .bf-field input.bf-invalid { border-color: #d9534f; }
+  .bf-check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; align-self: end; padding-bottom: 12px; }
+  .bf-check input { width: 20px; height: 20px; accent-color: #1a1a1a; }
+  .bf-submit { width: 100%; justify-content: center; margin-top: 20px; }
+  .bf-error { display: none; color: #c0392b; font-size: 13px; margin: 14px 0 0 !important; opacity: 1 !important; }
+  .bf-error.show { display: block; }
+  .booking-form .bf-note { font-size: 12px; margin: 12px 0 0 !important; opacity: 0.6 !important; text-align: center; }
+  .cta-section .bf-or { font-size: 14px; margin-bottom: 16px; }
+  .hero-perk { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .perk-p { width: 26px; height: 26px; border-radius: 6px; background: var(--green); color: #1a1a1a; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .loc-parking { background: rgba(61,220,151,0.12); border-radius: 12px; padding: 14px 16px; margin: 0 -4px; }
+
   /* FOOTER */
   footer { background: #0e0e0e; color: white; padding: 80px 0 30px; }
   :root[data-theme="dark"] footer { background: #050505; }
@@ -798,7 +828,7 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
       </button>
-      <a href="tel:+302109627575" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
+      <a href="#booking" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
       <button class="icon-btn burger-btn" id="burgerBtn" aria-label="Open menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="3" y1="7" x2="21" y2="7"></line>
@@ -838,11 +868,11 @@
     <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
     <a href="#faq" data-i18n="nav.faq">FAQ</a>
     <a href="#location" data-i18n="nav.location">Τοποθεσία</a>
-    <a href="#" onclick="openModal('aboutModal');closeMobileMenu();return false;" data-i18n="footer.about">About us</a>
-    <a href="#" onclick="openModal('rulesModal');closeMobileMenu();return false;" data-i18n="footer.rules">Studio Rules</a>
+    <a href="#" onclick="openModal('aboutModal');closeMobileMenu();return false;" data-i18n="footer.about">Ποιοι είμαστε</a>
+    <a href="#" onclick="openModal('rulesModal');closeMobileMenu();return false;" data-i18n="footer.rules">Κανόνες studio</a>
   </nav>
   <div class="mobile-menu-footer">
-    <a href="tel:+302109627575" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
+    <a href="#booking" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
     <div class="mobile-menu-contact">
       <a href="tel:+302109627575">+30 210 962 7575</a>
       <a href="mailto:creativestudioglyfada@gmail.com">creativestudioglyfada@gmail.com</a>
@@ -855,11 +885,15 @@
   <div class="hero-bg"></div>
   <div class="container hero-inner">
     <span class="hero-eyebrow" data-i18n="hero.eyebrow">Φωτογραφικό Studio · Γλυφάδα</span>
-    <h1 data-i18n-html="hero.title">Δύο χώροι.<br>Μία <em>αισθητική</em>.</h1>
-    <p data-i18n="hero.lead">Εσωτερικός studio χώρος με πλήρη εξοπλισμό και εξωτερικό daylight terrace με κυκλαδίτικη αισθητική — στην καρδιά της Γλυφάδας.</p>
+    <h1 data-i18n-html="hero.title">Studio Light<br>or <em>Day Light</em>.</h1>
+    <p data-i18n="hero.lead">Διάλεξε τον χώρο ή συνδύασέ τους σε μία μέρα.</p>
     <div class="hero-actions">
       <a href="#pricing" class="btn btn-primary" data-i18n="hero.cta1">Δες τις τιμές</a>
       <a href="#spaces" class="btn btn-ghost" data-i18n="hero.cta2">Οι χώροι μας</a>
+    </div>
+    <div class="hero-perk">
+      <span class="perk-p">P</span>
+      <span data-i18n="hero.parking">2 αποκλειστικές θέσεις parking για το studio</span>
     </div>
   </div>
 </section>
@@ -1003,14 +1037,14 @@
 <section class="addons">
   <div class="container">
     <span class="eyebrow" data-i18n="addons.eyebrow">Επιπλέον παροχές</span>
-    <h2 class="section-title" data-i18n="addons.title">Προσαρμόσε την κράτησή σου.</h2>
+    <h2 class="section-title" data-i18n="addons.title">Προσάρμοσε την κράτησή σου.</h2>
     <div class="addon-grid">
       <div class="addon"><strong data-i18n="addons.backdrops">Φόντα</strong><span data-i18n="addons.backdrops.p">+30€ / φόντο</span></div>
-      <div class="addon"><strong data-i18n="addons.assistant">Βοηθός φωτογράφου *</strong><span>+50€</span></div>
+      <div class="addon"><strong data-i18n="addons.assistant">Βοηθός φωτογράφου *</strong><span data-i18n="addons.assistant.p">+50€ / κράτηση</span></div>
       <div class="addon"><strong data-i18n="addons.hour">Επιπλέον ώρα</strong><span data-i18n="addons.hour.p">+30€ / ώρα</span></div>
       <div class="addon"><strong data-i18n="addons.basic">Βασικός εξοπλισμός</strong><span>Profoto, modifiers, props</span></div>
     </div>
-    <p class="addon-footnote" data-i18n="addons.footnote">* Προτείνουμε βοηθό που γνωρίζει τον χώρο, ιδιαίτερα για κρατήσεις στο daylight studio.</p>
+    <p class="addon-footnote" data-i18n="addons.footnote">* Τον προτείνουμε σε κάθε κράτηση και ειδικά για το daylight στον 3ο όροφο, όπου το φως αλλάζει μέσα στη μέρα. Ξέρει τον χώρο και τον εξοπλισμό.</p>
     <p class="vat-note" data-i18n="addons.vat">Όλες οι τιμές χωρίς ΦΠΑ (24%).</p>
   </div>
 </section>
@@ -1020,7 +1054,7 @@
   <div class="container">
     <span class="eyebrow" data-i18n="equip.eyebrow">Εξοπλισμός</span>
     <h2 class="section-title" data-i18n="equip.title">Φώτα, modifiers, props.</h2>
-    <p class="section-lead" data-i18n="equip.lead">Ό,τι χρειάζεται το γύρισμα, στον ίδιο χώρο. Ο βασικός εξοπλισμός περιλαμβάνεται στη κράτηση.</p>
+    <p class="section-lead" data-i18n="equip.lead">Ό,τι χρειάζεται το γύρισμα, στον ίδιο χώρο. Ο βασικός εξοπλισμός περιλαμβάνεται στην κράτηση.</p>
     <div class="equipment-grid">
       <div class="equip-card reveal">
         <div class="equip-icon">
@@ -1096,7 +1130,7 @@
         <line x1="12" y1="8" x2="12" y2="12"></line>
         <line x1="12" y1="16" x2="12.01" y2="16"></line>
       </svg>
-      <p data-i18n-html="light.access"><strong>Καλό είναι να γνωρίζετε:</strong> Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο.</p>
+      <p data-i18n-html="light.access"><strong>Καλό είναι να ξέρεις:</strong> Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο.</p>
     </div>
   </div>
 </section>
@@ -1108,7 +1142,7 @@
       <div>
         <span class="eyebrow" data-i18n="reviews.eyebrow">Google Reviews</span>
         <h2 class="section-title" data-i18n="reviews.title">Τι λένε για εμάς.</h2>
-        <p class="section-lead" style="margin-bottom: 0;" data-i18n="reviews.lead">Οι πελάτες μας αφήνουν τις εντυπώσεις τους στο Google My Business.</p>
+        <p class="section-lead" style="margin-bottom: 0;" data-i18n="reviews.lead">Οι πελάτες μας αφήνουν τις εντυπώσεις τους στο Google.</p>
       </div>
       <div class="reviews-stat">
         <div class="rating">5,0</div>
@@ -1295,7 +1329,7 @@
           <span data-i18n="faq.q5">Χρειάζομαι βοηθό φωτογράφου;</span>
           <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
-        <div class="faq-a" data-i18n="faq.a5">Προτείνουμε βοηθό που γνωρίζει τον χώρο (+50€), ιδιαίτερα για κρατήσεις στο daylight studio όπου οι λεπτομέρειες του φωτός αλλάζουν κατά τη διάρκεια της ημέρας.</div>
+        <div class="faq-a" data-i18n="faq.a5">Δεν είναι υποχρεωτικό, αλλά τον προτείνουμε. Ο βοηθός μας ξέρει τον χώρο και τον εξοπλισμό και κοστίζει +50€ ανά κράτηση. Για το daylight στον 3ο όροφο τον προτείνουμε ιδιαίτερα, γιατί το φως αλλάζει μέσα στη μέρα.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1313,10 +1347,17 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span data-i18n="faq.q8">Πώς κλείνω ραντεβού;</span>
+          <span data-i18n="faq.qp">Υπάρχει parking;</span>
           <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
         </button>
-        <div class="faq-a" data-i18n-html="faq.a8">Τηλεφωνικά στο <a href="tel:+302109627575" style="color: var(--green-dark); font-weight: 600;">+30 210 962 7575</a> ή με DM στο <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" style="color: var(--green-dark); font-weight: 600;">Instagram</a>.</div>
+        <div class="faq-a" data-i18n="faq.ap">Ναι. Το studio έχει 2 θέσεις parking αποκλειστικά για τους πελάτες του, και στη γύρω περιοχή βρίσκεις εύκολα θέση.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span data-i18n="faq.q8">Πώς κάνω κράτηση;</span>
+          <span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+        </button>
+        <div class="faq-a" data-i18n-html="faq.a8">Με τη <a href="#booking" style="color: var(--green-dark); font-weight: 600;">φόρμα κράτησης</a>, τηλεφωνικά στο <a href="tel:+302109627575" style="color: var(--green-dark); font-weight: 600;">+30 210 962 7575</a> ή με DM στο <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" style="color: var(--green-dark); font-weight: 600;">Instagram</a>.</div>
       </div>
     </div>
   </div>
@@ -1326,7 +1367,7 @@
 <section class="location" id="location">
   <div class="container">
     <span class="eyebrow" data-i18n="loc.eyebrow">Πού βρισκόμαστε</span>
-    <h2 class="section-title" data-i18n="loc.title">Στην καρδιά της Γλυφάδας.</h2>
+    <h2 class="section-title" data-i18n="loc.title">Εύκολα, και με δικό μας parking.</h2>
     <p class="section-lead" data-i18n="loc.lead">Θα μας βρεις στην Ανδρέα Παπανδρέου 129, στη Γλυφάδα.</p>
     <div class="location-grid">
       <div class="location-info">
@@ -1337,6 +1378,10 @@
         <div>
           <h4 data-i18n="loc.floorsLabel">Όροφοι</h4>
           <p data-i18n-html="loc.floors">Studio: 1ος όροφος<br>Daylight: 3ος όροφος</p>
+        </div>
+        <div class="loc-parking">
+          <h4 data-i18n="loc.parkingLabel">Parking</h4>
+          <p data-i18n-html="loc.parking"><strong>2 θέσεις αποκλειστικά για το studio.</strong><br>Και στη γύρω περιοχή βρίσκεις εύκολα θέση.</p>
         </div>
         <div>
           <h4 data-i18n="loc.contactLabel">Επικοινωνία</h4>
@@ -1355,8 +1400,35 @@
 <!-- CTA -->
 <section class="cta-section" id="contact">
   <div class="container">
-    <h2 data-i18n-html="cta.title">Έτοιμοι να κλείσετε<br>το ραντεβού σας;</h2>
-    <p data-i18n="cta.lead">Καλέστε μας ή στείλτε DM στο Instagram.</p>
+    <h2 data-i18n-html="cta.title">Κάνε την<br>κράτησή σου.</h2>
+    <p data-i18n="cta.lead">Συμπλήρωσε τη φόρμα, πάρε μας τηλέφωνο ή στείλε DM στο Instagram.</p>
+    <form class="booking-form" id="booking" novalidate>
+      <div class="bf-grid">
+        <label class="bf-field"><span data-i18n="form.name">Ονοματεπώνυμο *</span><input type="text" name="name" required autocomplete="name"></label>
+        <label class="bf-field"><span data-i18n="form.company">Εταιρεία / Brand</span><input type="text" name="company" autocomplete="organization"></label>
+        <label class="bf-field"><span data-i18n="form.phone">Τηλέφωνο *</span><input type="tel" name="phone" required autocomplete="tel"></label>
+        <label class="bf-field"><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email"></label>
+        <label class="bf-field"><span data-i18n="form.date">Ημερομηνία *</span><input type="date" name="date" required></label>
+        <label class="bf-field"><span data-i18n="form.space">Χώρος</span>
+          <select name="space">
+            <option value="studio" data-i18n="form.space.studio">Studio (1ος όροφος)</option>
+            <option value="daylight" data-i18n="form.space.daylight">Daylight (3ος όροφος)</option>
+          </select>
+        </label>
+        <label class="bf-field"><span data-i18n="form.duration">Διάρκεια</span>
+          <select name="duration">
+            <option value="half" data-i18n="form.duration.half">Μισή μέρα (4 ώρες)</option>
+            <option value="full" data-i18n="form.duration.full">Ολόκληρη μέρα (8 ώρες)</option>
+          </select>
+        </label>
+        <label class="bf-check"><input type="checkbox" name="assistant"><span data-i18n="form.assistant">Θέλω βοηθό (+50€)</span></label>
+        <label class="bf-field bf-wide"><span data-i18n="form.notes">Σχόλια</span><textarea name="notes" rows="3"></textarea></label>
+      </div>
+      <p class="bf-error" id="bfError" data-i18n="form.error">Συμπλήρωσε όνομα, τηλέφωνο και ημερομηνία.</p>
+      <button type="submit" class="btn btn-black bf-submit" data-i18n="form.submit">Αποστολή αιτήματος</button>
+      <p class="bf-note" data-i18n="form.note">Θα ανοίξει το email σου με όλα τα στοιχεία έτοιμα. Πάτα αποστολή και θα σου απαντήσουμε για τη διαθεσιμότητα.</p>
+    </form>
+    <p class="bf-or" data-i18n="form.or">ή επικοινώνησε απευθείας</p>
     <div class="cta-actions">
       <a href="tel:+302109627575" class="btn btn-black">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -1393,14 +1465,14 @@
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.studio">Studio</h4>
-        <button onclick="openModal('aboutModal')" data-i18n="footer.about">About us</button>
-        <button onclick="openModal('rulesModal')" data-i18n="footer.rules">Studio Rules</button>
+        <button onclick="openModal('aboutModal')" data-i18n="footer.about">Ποιοι είμαστε</button>
+        <button onclick="openModal('rulesModal')" data-i18n="footer.rules">Κανόνες studio</button>
         <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener">@creativestudioglyfada</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Creative Studio Glyfada</span>
-      <span data-i18n="footer.vat">All prices exclude VAT (24%)</span>
+      <span data-i18n="footer.vat">Όλες οι τιμές χωρίς ΦΠΑ (24%)</span>
     </div>
   </div>
 </footer>
@@ -1417,7 +1489,7 @@
     <p data-i18n="about.p1">Ιδρυτές ο Δημήτρης και ο Πέτρος — φωτογράφοι με χρόνια εμπειρία σε fashion, editorial και εμπορική φωτογραφία. Αυτή η εμπειρία σχημάτισε κάθε λεπτομέρεια του χώρου.</p>
     <p data-i18n="about.p2">Ο χώρος μας στην καρδιά της Γλυφάδας προσφέρει δύο διαφορετικά περιβάλλοντα κάτω από μία στέγη: έναν εσωτερικό studio χώρο με πλήρη φωτογραφικό εξοπλισμό και κυκλόραμα, και έναν εξωτερικό daylight χώρο με κυκλαδίτικη αισθητική — λευκοί τοίχοι, μπλε πόρτα, φυσικό φως.</p>
     <p data-i18n="about.p3">Στόχος μας είναι να σου προσφέρουμε έναν χώρο όπου η δημιουργικότητα μπορεί να αναπνεύσει. Είτε κάνεις fashion lookbook, είτε portraits, είτε content για τα social σου, το studio μας έχει σχεδιαστεί για να βγάζει το καλύτερο από κάθε ιδέα.</p>
-    <p data-i18n="about.p4">Το κυκλόραμα βάφεται λευκό πριν από κάθε κράτηση. Ο εξοπλισμός μας (Profoto studio flash, modifiers, props) περιλαμβάνεται στη βασική κράτηση. Και πάντα υπάρχει ο αντίστοιχος βοηθός που γνωρίζει τον χώρο και είναι εκεί για να υποστηρίξει τη δουλειά σου.</p>
+    <p data-i18n="about.p4">Το κυκλόραμα βάφεται λευκό πριν από κάθε κράτηση. Ο εξοπλισμός μας (Profoto studio flash, modifiers, props) περιλαμβάνεται στη βασική κράτηση. Αν θέλεις, μπορείς να έχεις και βοηθό που ξέρει τον χώρο (+50€ ανά κράτηση).</p>
     <p data-i18n="about.p5"><strong>Σε περιμένουμε.</strong></p>
   </div>
 </div>
@@ -1442,7 +1514,7 @@
     <p data-i18n="rules.p3">Ακυρώσεις γίνονται δεκτές τουλάχιστον 5 εργάσιμες ημέρες πριν από το ραντεβού. Μετά από αυτό το όριο παρακρατείται το 75% του συνολικού ποσού.</p>
 
     <h3 data-i18n="rules.h4">Βοηθός φωτισμού</h3>
-    <p data-i18n="rules.p4">Αν χρειαστείς βοήθεια στον φωτισμό από την ομάδα μας, χρεώνεται ωριαίως. Ρώτα μας για τις τιμές πριν την κράτηση.</p>
+    <p data-i18n="rules.p4">Ο βοηθός μας κοστίζει +50€ ανά κράτηση. Τον προτείνουμε, ειδικά για το daylight στον 3ο όροφο. Πες μας αν τον θέλεις όταν κάνεις την κράτηση.</p>
 
     <h3 data-i18n="rules.h5">Λήξη κράτησης</h3>
     <p data-i18n="rules.p5">Η κράτηση ολοκληρώνεται στην ώρα που έχει συμφωνηθεί. Παρακαλούμε συμμαζέψου εντός του συμφωνημένου χρονικού πλαισίου για να μην καθυστερήσει η επόμενη παραγωγή.</p>
@@ -1454,7 +1526,7 @@
     <p data-i18n="rules.p7">Μην σέρνεις έπιπλα ή εξοπλισμό στο δάπεδο — σήκωσέ τα για να μεταφερθούν. Η λανθασμένη μετακίνηση προκαλεί ανεπανόρθωτες φθορές.</p>
 
     <h3 data-i18n="rules.h8">Λευκό cyclorama</h3>
-    <p data-i18n="rules.p8">Το λευκό δάπεδο του cyclorama χρησιμοποιείται με προσοχή. Απέφυγε υγρά, έντονα χρώματα και αντικείμενα που λεκιάζουν. Έντονοι λεκέδες ή φθορές που απαιτούν βάψιμο, βαρύνουν την κράτηση.</p>
+    <p data-i18n="rules.p8">Το λευκό δάπεδο του cyclorama χρησιμοποιείται με προσοχή. Απέφυγε υγρά, έντονα χρώματα και αντικείμενα που λεκιάζουν. Έντονοι λεκέδες ή φθορές που απαιτούν βάψιμο βαρύνουν την κράτηση.</p>
 
     <h3 data-i18n="rules.h9">Προσωπικά αντικείμενα</h3>
     <p data-i18n="rules.p9">Μην αφήνεις πολύτιμα αντικείμενα στο αυτοκίνητο ή στον χώρο. Το studio δεν φέρει ευθύνη για απώλεια ή φθορά προσωπικών ειδών.</p>
@@ -1477,14 +1549,14 @@
       "nav.spaces": "Spaces", "nav.gallery": "Gallery", "nav.pricing": "Pricing",
       "nav.equipment": "Equipment", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.book": "Book", "nav.location": "Location",
       "menu.dark": "Dark", "menu.light": "Light",
-      "loc.eyebrow": "Find us", "loc.title": "In the heart of Glyfada.",
+      "loc.eyebrow": "Find us", "loc.title": "Easy to reach, with our own parking.",
       "loc.lead": "You'll find us at 129 Andrea Papandreou, Glyfada.",
       "loc.addressLabel": "Address", "loc.address": "129 Andrea Papandreou<br>Glyfada",
       "loc.floorsLabel": "Floors", "loc.floors": "Studio: 1st floor<br>Daylight: 3rd floor",
-      "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Directions",
-      "hero.eyebrow": "Photography Studio · Glyfada", "hero.title": "Two spaces.<br>One <em>aesthetic</em>.",
-      "hero.lead": "Indoor studio space with full equipment and an outdoor daylight terrace with Cycladic aesthetic — in the heart of Glyfada.",
-      "hero.cta1": "See pricing", "hero.cta2": "Our spaces",
+      "loc.parkingLabel": "Parking", "loc.parking": "<strong>2 spots reserved for the studio.</strong><br>Street parking nearby is easy to find too.", "loc.contactLabel": "Contact", "loc.directions": "Get directions", "loc.tap": "Directions",
+      "hero.eyebrow": "Photography Studio · Glyfada", "hero.title": "Studio Light<br>or <em>Day Light</em>.",
+      "hero.lead": "Pick one space or combine both in a single day.",
+      "hero.parking": "2 dedicated parking spots for the studio", "hero.cta1": "See pricing", "hero.cta2": "Our spaces",
       "spaces.eyebrow": "Our spaces", "spaces.title": "Two distinct aesthetics<br>under one roof.",
       "spaces.lead": "Pick the space that fits your project — or combine both in a single day.",
       "spaces.card1.tag": "Indoor", "spaces.card1.title": "Studio Space",
@@ -1505,10 +1577,10 @@
       "pricing.card2.note": "Available as full-day bookings only. Indoor space access included.",
       "addons.eyebrow": "Add-ons", "addons.title": "Customize your booking.",
       "addons.backdrops": "Backdrops", "addons.backdrops.p": "+€30 / backdrop",
-      "addons.assistant": "Photographer's assistant *",
+      "addons.assistant": "Photographer's assistant *", "addons.assistant.p": "+€50 / booking",
       "addons.hour": "Extra hour", "addons.hour.p": "+€30 / hour",
       "addons.basic": "Basic equipment",
-      "addons.footnote": "* We recommend an assistant familiar with the space, especially for daylight studio bookings.",
+      "addons.footnote": "* Recommended for every booking, especially for the daylight space on the 3rd floor, where the light changes through the day. They know the space and the gear.",
       "addons.vat": "All prices exclude VAT (24%).",
       "equip.eyebrow": "Equipment", "equip.title": "Lights, modifiers, props.",
       "equip.lead": "Whatever the shoot needs, in one place. Basic equipment is included with your booking.",
@@ -1546,15 +1618,16 @@
       "faq.q4": "How much does a backdrop cost?",
       "faq.a4": "+€30 per backdrop. We have various colors and textures — ask us which fits your project.",
       "faq.q5": "Do I need a photographer's assistant?",
-      "faq.a5": "We recommend an assistant familiar with the space (+€50), especially for daylight studio bookings where light details change throughout the day.",
+      "faq.a5": "It's optional, but we recommend it. Our assistant knows the space and the gear, and costs +€50 per booking. We especially recommend one for the daylight space on the 3rd floor, where the light changes through the day.",
       "faq.q6": "What if I need extra time?",
       "faq.a6": "Each extra hour beyond your booking is charged at +€30/hour, subject to availability.",
       "faq.q7": "Can I bring my own crew?",
       "faq.a7": "Of course. The space rents as-is for your own crew — photographer, model, make-up artist, stylist, videographer.",
-      "faq.q8": "How do I book?",
-      "faq.a8": "Call us at <a href=\"tel:+302109627575\" style=\"color: var(--green-dark); font-weight: 600;\">+30 210 962 7575</a> or DM us on <a href=\"https://www.instagram.com/creativestudioglyfada/\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--green-dark); font-weight: 600;\">Instagram</a>.",
-      "cta.title": "Ready to book<br>your session?",
-      "cta.lead": "Call us or send a DM on Instagram.",
+      "faq.qp": "Is there parking?", "faq.ap": "Yes. The studio has 2 parking spots reserved for clients, and street parking nearby is easy to find.", "faq.q8": "How do I book?",
+      "faq.a8": "Use the <a href=\"#booking\" style=\"color: var(--green-dark); font-weight: 600;\">booking form</a>, call us at <a href=\"tel:+302109627575\" style=\"color: var(--green-dark); font-weight: 600;\">+30 210 962 7575</a> or DM us on <a href=\"https://www.instagram.com/creativestudioglyfada/\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--green-dark); font-weight: 600;\">Instagram</a>.",
+      "form.name": "Full name *", "form.company": "Company / Brand", "form.phone": "Phone *", "form.email": "Email", "form.date": "Date *", "form.space": "Space", "form.space.studio": "Studio (1st floor)", "form.space.daylight": "Daylight (3rd floor)", "form.duration": "Duration", "form.duration.half": "Half day (4 hours)", "form.duration.full": "Full day (8 hours)", "form.assistant": "I'd like an assistant (+€50)", "form.notes": "Notes", "form.error": "Please fill in name, phone and date.", "form.submit": "Send request", "form.note": "Your email app will open with everything filled in. Hit send and we'll get back to you about availability.", "form.or": "or contact us directly", "form.daylightNote": "Daylight is full-day only.",
+      "cta.title": "Book your<br>session.",
+      "cta.lead": "Fill in the form, give us a call or send a DM on Instagram.",
       "cta.ig": "DM on Instagram",
       "footer.desc": "Photography studio in Glyfada with indoor space and outdoor daylight.",
       "footer.address": "Address", "footer.contact": "Contact", "footer.studio": "Studio",
@@ -1567,7 +1640,7 @@
       "about.p1": "Founders Dimitris and Petros — photographers with years of experience in fashion, editorial and commercial photography. That experience shaped every detail of the space.",
       "about.p2": "Our space in the heart of Glyfada offers two different environments under one roof: an indoor studio with full photography equipment and cyclorama, and an outdoor daylight space with Cycladic aesthetic — white walls, blue door, natural light.",
       "about.p3": "Our goal is to offer you a space where creativity can breathe. Whether you're shooting a fashion lookbook, portraits, or content for your socials, our studio is designed to bring the best out of every idea.",
-      "about.p4": "The cyclorama is painted white before every booking. Our equipment (Profoto studio flash, modifiers, props) is included in the basic booking. And there's always an assistant who knows the space and is there to support your work.",
+      "about.p4": "The cyclorama is painted white before every booking. Our equipment (Profoto studio flash, modifiers, props) is included in the basic booking. If you like, you can also book an assistant who knows the space (+€50 per booking).",
       "about.p5": "<strong>See you soon.</strong>",
       "rules.eyebrow": "Studio Rules", "rules.title": "To keep things smooth.",
       "rules.lead": "A few simple agreements that keep the space in good shape and your shoot free of surprises.",
@@ -1578,7 +1651,7 @@
       "rules.h3": "Cancellation & rescheduling",
       "rules.p3": "Cancellations are accepted at least 5 business days before your appointment. Beyond this window, 75% of the total amount is retained.",
       "rules.h4": "Lighting assistance",
-      "rules.p4": "If you need lighting assistance from our team, it's charged hourly. Ask us about rates before booking.",
+      "rules.p4": "Our assistant costs +€50 per booking. We recommend one, especially for the daylight space on the 3rd floor. Let us know when you book.",
       "rules.h5": "End of session",
       "rules.p5": "The booking ends at the agreed time. Please pack up within the agreed window so the next production isn't delayed.",
       "rules.h6": "Equipment handling",
@@ -1763,6 +1836,45 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+  // Booking form → prefilled email
+  const bForm = document.getElementById('booking');
+  if (bForm) {
+    const spaceSel = bForm.elements.space, durSel = bForm.elements.duration;
+    const halfOpt = durSel.querySelector('option[value="half"]');
+    function syncDuration() {
+      const daylight = spaceSel.value === 'daylight';
+      halfOpt.disabled = daylight;
+      if (daylight) durSel.value = 'full';
+    }
+    spaceSel.addEventListener('change', syncDuration); syncDuration();
+    bForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = bForm.elements; const req = [f.name, f.phone, f.date];
+      let ok = true;
+      req.forEach(el => { const bad = !el.value.trim(); el.classList.toggle('bf-invalid', bad); if (bad) ok = false; });
+      document.getElementById('bfError').classList.toggle('show', !ok);
+      if (!ok) return;
+      const en = (root.getAttribute('data-lang') === 'en');
+      const L = (gr, eng) => en ? eng : gr;
+      const opt = sel => sel.options[sel.selectedIndex].textContent.trim();
+      const d = f.date.value ? f.date.value.split('-').reverse().join('/') : '';
+      const lines = [
+        L('Ονοματεπώνυμο','Name') + ': ' + f.name.value.trim(),
+        L('Εταιρεία / Brand','Company / Brand') + ': ' + (f.company.value.trim() || '-'),
+        L('Τηλέφωνο','Phone') + ': ' + f.phone.value.trim(),
+        'Email: ' + (f.email.value.trim() || '-'),
+        L('Ημερομηνία','Date') + ': ' + d,
+        L('Χώρος','Space') + ': ' + opt(f.space),
+        L('Διάρκεια','Duration') + ': ' + opt(f.duration),
+        L('Βοηθός','Assistant') + ': ' + (f.assistant.checked ? L('Ναι (+50€)','Yes (+€50)') : L('Όχι','No')),
+        '', L('Σχόλια','Notes') + ':', f.notes.value.trim() || '-'
+      ];
+      const subject = L('Αίτημα κράτησης', 'Booking request') + ' · ' + d + ' · ' + f.name.value.trim();
+      window.location.href = 'mailto:creativestudioglyfada@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    });
+  }
 
   // Nav hide on scroll down / show on scroll up
   const navEl = document.querySelector('nav.site-nav');
@@ -1962,7 +2074,7 @@
       "name": "Χρειάζομαι βοηθό φωτογράφου;",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Προτείνουμε βοηθό που γνωρίζει τον χώρο (+50€), ιδιαίτερα για κρατήσεις στο daylight studio όπου οι λεπτομέρειες του φωτός αλλάζουν κατά τη διάρκεια της ημέρας."
+        "text": "Δεν είναι υποχρεωτικό, αλλά τον προτείνουμε. Ο βοηθός μας ξέρει τον χώρο και τον εξοπλισμό και κοστίζει +50€ ανά κράτηση. Για το daylight στον 3ο όροφο τον προτείνουμε ιδιαίτερα, γιατί το φως αλλάζει μέσα στη μέρα."
       }
     },
     {
@@ -1983,10 +2095,18 @@
     },
     {
       "@type": "Question",
-      "name": "Πώς κλείνω ραντεβού;",
+      "name": "Υπάρχει parking;",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Τηλεφωνικά στο +30 210 962 7575 ή με DM στο Instagram @creativestudioglyfada."
+        "text": "Ναι. Το studio έχει 2 θέσεις parking αποκλειστικά για τους πελάτες του, και στη γύρω περιοχή βρίσκεις εύκολα θέση."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Πώς κάνω κράτηση;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Με τη φόρμα κράτησης στο site, τηλεφωνικά στο +30 210 962 7575 ή με DM στο Instagram @creativestudioglyfada."
       }
     }
   ]
