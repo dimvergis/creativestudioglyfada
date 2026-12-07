@@ -173,6 +173,23 @@ async function book(req, env) {
     }),
   });
   if (!r.ok) throw new Error("insert: " + (await r.text()));
+  const ev = await r.json().catch(() => ({}));
+
+  // email notification to the studio (never blocks the booking)
+  if (env.MAILER) {
+    const [yy, mm, dd] = date.split("-").map(Number);
+    const dayName = new Intl.DateTimeFormat("el-GR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      .format(new Date(Date.UTC(yy, mm - 1, dd)));
+    const subject = `Νέο αίτημα κράτησης · ${dayName} · ${start}–${endLocal.slice(11)} · ${name}`;
+    const text = [`Νέο αίτημα από το site για ${dayName}.`, "", desc.replace(/^ΑΙΤΗΜΑ ΑΠΟ ΤΟ SITE — προς επιβεβαίωση\n\n/, ""),
+      ev.htmlLink ? `\nΆνοιγμα στο calendar: ${ev.htmlLink}` : "", "", "Απάντησε σε αυτό το email για να γράψεις απευθείας στον πελάτη."].join("\n");
+    try {
+      await env.MAILER.fetch("https://mailer/send", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject, text, replyTo: email }),
+      });
+    } catch (err) { console.log("mail: " + err); }
+  }
   return json(req, { ok: true, total, end: endLocal });
 }
 
