@@ -176,6 +176,7 @@ async function book(req, env) {
   const ev = await r.json().catch(() => ({}));
 
   // email notification to the studio (never blocks the booking)
+  let mail = "off";
   if (env.MAILER) {
     const [yy, mm, dd] = date.split("-").map(Number);
     const dayName = new Intl.DateTimeFormat("el-GR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
@@ -184,13 +185,14 @@ async function book(req, env) {
     const text = [`Νέο αίτημα από το site για ${dayName}.`, "", desc.replace(/^ΑΙΤΗΜΑ ΑΠΟ ΤΟ SITE — προς επιβεβαίωση\n\n/, ""),
       ev.htmlLink ? `\nΆνοιγμα στο calendar: ${ev.htmlLink}` : "", "", "Απάντησε σε αυτό το email για να γράψεις απευθείας στον πελάτη."].join("\n");
     try {
-      await env.MAILER.fetch("https://mailer/send", {
+      const mr = await env.MAILER.fetch("https://mailer/send", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subject, text, replyTo: email }),
       });
-    } catch (err) { console.log("mail: " + err); }
+      mail = mr.ok ? "sent" : "failed: " + (await mr.text()).slice(0, 200);
+    } catch (err) { mail = "failed: " + String(err).slice(0, 200); }
   }
-  return json(req, { ok: true, total, end: endLocal });
+  return json(req, { ok: true, total, end: endLocal, mail });
 }
 
 const handler = {
