@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Κράτηση — Creative Studio Glyfada</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #3DDC97; --green-dark: #2bb57a; --green-soft: #d9f7ea;
+    --ink: #1a1a1a; --muted: #5c5c5c; --subtle: #8a8a8a;
+    --line: #e7e7e7; --chip: #f4f4f2; --bg: #ffffff; --side: #111111;
+    --taken: #ececec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .wrap { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+
+  /* SIDE */
+  .side { background: var(--side); color: #fff; padding: 44px 36px; display: flex; flex-direction: column; gap: 40px; position: sticky; top: 0; height: 100vh; }
+  .side .logo img { width: 170px; display: block; }
+  .steps { list-style: none; display: grid; gap: 22px; }
+  .steps li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: rgba(255,255,255,0.5); }
+  .steps .n { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .steps li.on { color: #fff; font-weight: 600; }
+  .steps li.on .n { background: var(--green); border-color: var(--green); color: var(--ink); }
+  .steps li.done .n { border-color: var(--green); color: var(--green); }
+  .sum { margin-top: auto; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px; }
+  .sum .lbl { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: 12px; }
+  .sum .date { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
+  .sum .det { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .sum .tot { margin-top: 14px; font-size: 15px; }
+  .sum .tot b { font-size: 22px; }
+  .sum .tot span { color: rgba(255,255,255,0.55); font-size: 13px; }
+  .side .note { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* MAIN */
+  .main { padding: 48px 56px 120px; max-width: 1120px; }
+  h1 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin-bottom: 12px; }
+  h1 em { color: var(--green-dark); }
+  .lead { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 640px; margin-bottom: 36px; }
+  .eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--green-dark); font-weight: 700; margin-bottom: 14px; display: block; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .block + .block { margin-top: 34px; }
+
+  /* space cards */
+  .spaces { display: grid; gap: 12px; }
+  .space { text-align: left; background: var(--chip); border: 1.5px solid transparent; border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: border-color .15s, background .15s; }
+  .space strong { display: block; font-size: 16px; margin-bottom: 3px; }
+  .space small { color: var(--muted); font-size: 13px; }
+  .space .pr { font-weight: 700; font-size: 17px; white-space: nowrap; }
+  .space.on { background: #fff; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+  /* calendar */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .cal-head .m { font-family: 'Playfair Display', serif; font-size: 24px; }
+  .nav { width: 44px; height: 44px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .dow div { text-align: center; font-size: 11px; letter-spacing: 1.5px; color: var(--subtle); font-weight: 600; padding-bottom: 6px; }
+  .day { aspect-ratio: 1; border-radius: 50%; background: var(--chip); font-weight: 500; font-size: 15px; display: grid; place-items: center; position: relative; transition: transform .1s; }
+  .day.partial { background: linear-gradient(135deg, var(--chip) 50%, var(--green-soft) 50%); }
+  .day.full { background: repeating-linear-gradient(135deg, var(--taken) 0 6px, #f6f6f6 6px 12px); color: var(--subtle); text-decoration: line-through; cursor: default; }
+  .day.past { background: transparent; color: #c4c4c4; cursor: default; }
+  .day.today::after { content: ""; position: absolute; bottom: 14%; width: 4px; height: 4px; border-radius: 50%; background: var(--green-dark); }
+  .day.on { background: var(--ink); color: #fff; }
+  .day.on::after { background: var(--green); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 7px; }
+  .lg-free { background: var(--chip); border: 1px solid #ddd; }
+  .lg-part { background: linear-gradient(135deg, var(--chip) 50%, var(--green-soft) 50%); border: 1px solid #ddd; }
+  .lg-full { background: repeating-linear-gradient(135deg, var(--taken) 0 3px, #f6f6f6 3px 6px); border: 1px solid #ddd; }
+  .lg-on { background: var(--ink); }
+
+  /* times */
+  .times { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .t { background: var(--chip); border-radius: 12px; padding: 11px 0; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; border: 1.5px solid transparent; }
+  .t:disabled { background: transparent; color: #c8c8c8; text-decoration: line-through; cursor: default; }
+  .t.on { background: var(--green); color: var(--ink); font-weight: 700; }
+  .range { margin-top: 14px; font-size: 14px; color: var(--muted); min-height: 20px; }
+  .range b { color: var(--ink); }
+  .hint { font-size: 14px; color: var(--subtle); background: var(--chip); border-radius: 14px; padding: 18px; }
+
+  /* assistant toggle */
+  .toggle { display: flex; align-items: center; gap: 14px; background: var(--chip); border-radius: 16px; padding: 16px 18px; width: 100%; text-align: left; }
+  .sw { width: 44px; height: 26px; border-radius: 13px; background: #d0d0d0; position: relative; flex-shrink: 0; transition: background .15s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .toggle.on .sw { background: var(--green); }
+  .toggle.on .sw::after { left: 21px; }
+  .toggle strong { display: block; font-size: 15px; }
+  .toggle small { color: var(--muted); font-size: 13px; }
+
+  /* footer bar */
+  .bar { position: fixed; left: 340px; right: 0; bottom: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 16px 56px; display: flex; align-items: center; justify-content: flex-end; gap: 22px; z-index: 5; }
+  .bar .total { font-size: 15px; color: var(--muted); }
+  .bar .total b { font-size: 22px; color: var(--ink); }
+  .btn { background: var(--ink); color: #fff; border-radius: 999px; padding: 15px 30px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; }
+  .btn { white-space: nowrap; }
+  .btn:disabled { opacity: .3; cursor: default; }
+  .btn.green { background: var(--green); color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+
+  /* form */
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; max-width: 760px; }
+  .f { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+  .f.wide { grid-column: 1 / -1; }
+  .f input, .f textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fafafa; color: var(--ink); width: 100%; }
+  .f textarea { resize: none; overflow: hidden; min-height: 96px; }
+  .f input:focus, .f textarea:focus { outline: none; border-color: var(--green); background: #fff; }
+  .f.err input { border-color: #d9534f; }
+  .hp { position: absolute; left: -9999px; }
+  .policy { grid-column: 1 / -1; background: var(--chip); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .policy b { color: var(--ink); }
+  .msg { margin-top: 18px; font-size: 14px; color: #c0392b; min-height: 20px; }
+  .demo { background: #fff7e0; color: #7a5b00; border-radius: 12px; padding: 12px 16px; font-size: 13px; margin-bottom: 24px; }
+
+  /* done */
+  .done { max-width: 620px; }
+  .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin-bottom: 26px; }
+  .done p { color: var(--muted); line-height: 1.7; margin-bottom: 14px; font-size: 16px; }
+  .done .card { background: var(--chip); border-radius: 16px; padding: 20px 22px; margin: 24px 0; line-height: 1.8; font-size: 15px; }
+
+  a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
+  a.btn { text-decoration: none; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr; gap: 34px; }
+  }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; padding: 22px 20px; gap: 18px; flex-direction: row; align-items: center; justify-content: space-between; }
+    .side .logo img { width: 120px; }
+    .steps { display: flex; gap: 10px; }
+    .steps li span:not(.n) { display: none; }
+    .steps .n { width: 28px; height: 28px; }
+    .sum, .side .note { display: none; }
+    .main { padding: 30px 20px 140px; }
+    .lead { margin-bottom: 26px; }
+    .bar { left: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; }
+    .times { grid-template-columns: repeat(4, 1fr); }
+    .form { grid-template-columns: 1fr; }
+    .dow, .days { gap: 5px; }
+    .btn { padding: 14px 22px; }
+    body.s2 .bar .total { display: none; }
+    .bar .total { font-size: 13px; line-height: 1.3; }
+    .bar .total b { font-size: 19px; display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <a class="logo" href="/"><img src="/logo-for-dark-trans.png" alt="Creative Studio Glyfada"></a>
+    <ol class="steps" id="steps">
+      <li class="on"><span class="n">1</span><span>Ημερομηνία &amp; χώρος</span></li>
+      <li><span class="n">2</span><span>Στοιχεία</span></li>
+      <li><span class="n">3</span><span>Ολοκλήρωση</span></li>
+    </ol>
+    <div class="sum" id="sum">
+      <div class="lbl">Η επιλογή σου</div>
+      <div class="date" id="sumDate">Διάλεξε ημερομηνία</div>
+      <div class="det" id="sumDet">—</div>
+      <div class="tot" id="sumTot"></div>
+    </div>
+    <p class="note">Η κράτηση επιβεβαιώνεται από εμάς την ίδια μέρα και κλειδώνει με προκαταβολή 50%.</p>
+  </aside>
+
+  <main class="main">
+    <!-- STEP 1 -->
+    <section id="step1">
+      <div class="demo" id="demo" hidden>Δοκιμαστική λειτουργία: η διαθεσιμότητα δεν έχει συνδεθεί ακόμα με το ημερολόγιο.</div>
+      <h1>Κλείσε το <em>studio</em>.</h1>
+      <p class="lead">Διάλεξε χώρο, ημερομηνία και την ώρα που θέλεις να ξεκινήσεις. Η διάρκεια μετράει από την ώρα έναρξης.</p>
+      <div class="grid">
+        <div>
+          <div class="block">
+            <span class="eyebrow">Χώρος &amp; διάρκεια</span>
+            <div class="spaces" id="spaces">
+              <button class="space on" data-type="studio_half"><span><strong>Studio · Μισή μέρα</strong><small>4 ώρες · 1ος όροφος</small></span><span class="pr">150€</span></button>
+              <button class="space" data-type="studio_full"><span><strong>Studio · Ολόκληρη μέρα</strong><small>8 ώρες · 1ος όροφος</small></span><span class="pr">250€</span></button>
+              <button class="space" data-type="daylight"><span><strong>Daylight · Ολόκληρη μέρα</strong><small>8 ώρες · 3ος όροφος, μαζί με το studio</small></span><span class="pr">350€</span></button>
+            </div>
+          </div>
+          <div class="block">
+            <button class="toggle" id="asst" type="button"><span class="sw"></span><span><strong>Βοηθός φωτογράφου · +50€</strong><small>Τον προτείνουμε, ειδικά για το daylight.</small></span></button>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <div class="cal-head">
+              <button class="nav" id="prev" aria-label="Προηγούμενος μήνας"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <div class="m" id="monthLbl"></div>
+              <button class="nav" id="next" aria-label="Επόμενος μήνας"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+            <div class="dow"><div>ΔΕΥ</div><div>ΤΡΙ</div><div>ΤΕΤ</div><div>ΠΕΜ</div><div>ΠΑΡ</div><div>ΣΑΒ</div><div>ΚΥΡ</div></div>
+            <div class="days" id="days"></div>
+            <div class="legend"><span><i class="lg-free"></i>Διαθέσιμη</span><span><i class="lg-part"></i>Μερικώς κλεισμένη</span><span><i class="lg-full"></i>Κλεισμένη</span><span><i class="lg-on"></i>Η επιλογή σου</span></div>
+          </div>
+          <div class="block">
+            <span class="eyebrow">Ώρα έναρξης</span>
+            <div class="hint" id="timeHint">Διάλεξε πρώτα ημερομηνία.</div>
+            <div class="times" id="times" hidden></div>
+            <div class="range" id="range"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" hidden>
+      <h1>Τα <em>στοιχεία</em> σου.</h1>
+      <p class="lead">Θα σου απαντήσουμε την ίδια μέρα για να επιβεβαιώσουμε την κράτηση.</p>
+      <form class="form" id="form" novalidate>
+        <label class="f"><span>Ονοματεπώνυμο *</span><input name="name" autocomplete="name" required></label>
+        <label class="f"><span>Εταιρεία / Brand</span><input name="company" autocomplete="organization"></label>
+        <label class="f"><span>Τηλέφωνο *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <label class="f"><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="f wide"><span>Σχόλια</span><textarea name="notes" rows="3" placeholder="Τι θα φωτογραφίσετε, πόσα άτομα, αν χρειάζεστε χάρτινα φόντα..."></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="policy"><b>Πώς κλειδώνει η κράτηση:</b> μετά την επιβεβαίωση ζητάμε προκαταβολή 50%. Το υπόλοιπο εξοφλείται την προηγούμενη ημέρα του shoot. Ακύρωση 7+ ημέρες πριν: πλήρης επιστροφή. Οι τιμές είναι χωρίς ΦΠΑ (24%).</div>
+      </form>
+      <div class="msg" id="msg"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" hidden>
+      <div class="done">
+        <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h1>Το αίτημα <em>στάλθηκε</em>.</h1>
+        <div class="card" id="doneCard"></div>
+        <p>Κρατήσαμε την ώρα για σένα. Θα σου απαντήσουμε την ίδια μέρα για να επιβεβαιώσουμε και να σου στείλουμε τα στοιχεία για την προκαταβολή.</p>
+        <p>Για ό,τι χρειαστείς, πάρε μας στο <a href="tel:+302109627575">210 962 7575</a> ή στείλε μας στο Instagram.</p>
+        <p style="margin-top:28px"><a class="btn ghost" href="/">Πίσω στο site</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bar" id="bar">
+  <button class="btn ghost" id="back" hidden>Πίσω</button>
+  <div class="total" id="barTot"></div>
+  <button class="btn" id="go" disabled>Συνέχεια →</button>
+</div>
+
+<script>
+(function () {
+  const API = '/api/booking';
+  const TYPES = {
+    studio_half: { h: 4, price: 150, label: 'Studio · Μισή μέρα' },
+    studio_full: { h: 8, price: 250, label: 'Studio · Ολόκληρη μέρα' },
+    daylight: { h: 8, price: 350, label: 'Daylight · Ολόκληρη μέρα' },
+  };
+  const MONTHS = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  // "local minutes": Athens wall-clock time treated as UTC, so every comparison stays in one frame
+  const lm = (y, m, d, h = 0, mi = 0) => Date.UTC(y, m, d, h, mi) / 60000;
+  const lmStr = s => lm(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +s.slice(11, 13), +s.slice(14, 16));
+  const nowLocal = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { y: +p.year, m: +p.month - 1, d: +p.day, min: lm(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) };
+  };
+  const NOW = nowLocal();
+
+  const st = { type: 'studio_half', assistant: false, y: NOW.y, m: NOW.m, date: null, start: null, step: 1, demo: false };
+  const busyCache = {};
+
+  async function loadMonth(y, m) {
+    const key = `${y}-${pad(m + 1)}`;
+    if (busyCache[key]) return busyCache[key];
+    let list = [];
+    try {
+      const r = await fetch(`${API}/availability?month=${key}`, { cache: 'no-store' });
+      if (r.status === 503) { st.demo = true; }
+      else if (r.ok) { const d = await r.json(); list = d.busy.map(b => [lmStr(b.s), lmStr(b.e)]); }
+      else throw new Error(r.status);
+    } catch (e) { st.demo = true; }
+    $('demo').hidden = !st.demo;
+    return (busyCache[key] = list);
+  }
+
+  function freeStarts(y, m, d, busy) {
+    const dur = TYPES[st.type].h * 60;
+    const out = [];
+    for (let h = 0; h < 24; h++) {
+      const s = lm(y, m, d, h), e = s + dur;
+      const ok = s >= NOW.min + 60 && !busy.some(([bs, be]) => bs < e && be > s);
+      out.push(ok);
+    }
+    return out;
+  }
+
+  async function renderCal() {
+    const { y, m } = st;
+    $('monthLbl').textContent = `${MONTHS[m]} ${y}`;
+    $('prev').disabled = y === NOW.y && m === NOW.m;
+    const days = $('days');
+    days.innerHTML = '';
+    const busy = await loadMonth(y, m);
+    if (st.y !== y || st.m !== m) return;
+    const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+    const count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    for (let i = 0; i < first; i++) days.appendChild(document.createElement('span'));
+    for (let d = 1; d <= count; d++) {
+      const b = document.createElement('button');
+      b.className = 'day'; b.textContent = d;
+      const iso = `${y}-${pad(m + 1)}-${pad(d)}`;
+      const dayStart = lm(y, m, d), dayEnd = dayStart + 1440;
+      const past = dayEnd <= NOW.min + 60;
+      if (y === NOW.y && m === NOW.m && d === NOW.d) b.classList.add('today');
+      if (past) { b.classList.add('past'); b.disabled = true; }
+      else {
+        const starts = freeStarts(y, m, d, busy);
+        const any = starts.some(Boolean);
+        const touched = busy.some(([bs, be]) => bs < dayEnd && be > dayStart);
+        if (!any) { b.classList.add('full'); b.disabled = true; }
+        else if (touched) b.classList.add('partial');
+        b.onclick = () => { st.date = iso; st.start = null; renderCal(); renderTimes(); sync(); };
+      }
+      if (st.date === iso) b.classList.add('on');
+      days.appendChild(b);
+    }
+    // keep selection valid after a type change
+    if (st.date && st.date.startsWith(`${y}-${pad(m + 1)}`)) renderTimes();
+  }
+
+  function renderTimes() {
+    const wrap = $('times');
+    if (!st.date) { wrap.hidden = true; $('timeHint').hidden = false; $('range').textContent = ''; return; }
+    const [y, m, d] = st.date.split('-').map(Number);
+    const busy = busyCache[`${y}-${pad(m)}`] || [];
+    const starts = freeStarts(y, m - 1, d, busy);
+    if (!starts.some(Boolean)) { st.date = null; st.start = null; wrap.hidden = true; $('timeHint').hidden = false; $('timeHint').textContent = 'Η μέρα δεν έχει πια ελεύθερο διάστημα για αυτή τη διάρκεια. Διάλεξε άλλη.'; sync(); return; }
+    $('timeHint').hidden = true; wrap.hidden = false; wrap.innerHTML = '';
+    if (st.start && !starts[+st.start.slice(0, 2)]) st.start = null;
+    starts.forEach((ok, h) => {
+      const b = document.createElement('button');
+      b.className = 't'; b.textContent = `${pad(h)}:00`; b.disabled = !ok;
+      if (st.start === `${pad(h)}:00`) b.classList.add('on');
+      b.onclick = () => { st.start = `${pad(h)}:00`; renderTimes(); sync(); };
+      wrap.appendChild(b);
+    });
+    $('range').innerHTML = st.start ? `Κράτηση: <b>${st.start} – ${endOf(st.start)}</b>` : 'Διάλεξε ώρα έναρξης.';
+  }
+
+  const endOf = start => {
+    const h = (+start.slice(0, 2) + TYPES[st.type].h);
+    return `${pad(h % 24)}:00${h >= 24 ? ' (επόμενη μέρα)' : ''}`;
+  };
+  const total = () => TYPES[st.type].price + (st.assistant ? 50 : 0);
+  const prettyDate = iso => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Intl.DateTimeFormat('el-GR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+  };
+
+  function sync() {
+    $('sumDate').textContent = st.date ? prettyDate(st.date) : 'Διάλεξε ημερομηνία';
+    $('sumDet').innerHTML = `${TYPES[st.type].label}${st.start ? `<br>${st.start} – ${endOf(st.start)}` : ''}${st.assistant ? '<br>Με βοηθό φωτογράφου' : ''}`;
+    $('sumTot').innerHTML = `Σύνολο: <b>${total()}€</b> <span>χωρίς ΦΠΑ</span>`;
+    $('barTot').innerHTML = `Σύνολο <b>${total()}€</b> χωρίς ΦΠΑ`;
+    const steps = [...$('steps').children];
+    steps.forEach((li, i) => { li.className = i + 1 === st.step ? 'on' : i + 1 < st.step ? 'done' : ''; });
+    $('step1').hidden = st.step !== 1; $('step2').hidden = st.step !== 2; $('step3').hidden = st.step !== 3;
+    $('bar').hidden = st.step === 3;
+    document.body.classList.toggle('s2', st.step === 2);
+    $('back').hidden = st.step !== 2;
+    $('go').textContent = st.step === 1 ? 'Συνέχεια →' : 'Αποστολή αιτήματος';
+    $('go').className = st.step === 2 ? 'btn green' : 'btn';
+    $('go').disabled = st.step === 1 ? !(st.date && st.start) : false;
+  }
+
+  document.querySelectorAll('.space').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.space').forEach(x => x.classList.toggle('on', x === b));
+    st.type = b.dataset.type; renderCal(); renderTimes(); sync();
+  });
+  $('asst').onclick = () => { st.assistant = !st.assistant; $('asst').classList.toggle('on', st.assistant); sync(); };
+  $('prev').onclick = () => { if (--st.m < 0) { st.m = 11; st.y--; } renderCal(); };
+  $('next').onclick = () => { if (++st.m > 11) { st.m = 0; st.y++; } renderCal(); };
+  $('back').onclick = () => { st.step = 1; sync(); window.scrollTo(0, 0); };
+  const ta = document.querySelector('textarea');
+  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; });
+
+  $('go').onclick = async () => {
+    if (st.step === 1) { st.step = 2; sync(); window.scrollTo(0, 0); document.querySelector('[name=name]').focus({ preventScroll: true }); return; }
+    const f = $('form');
+    const v = Object.fromEntries(new FormData(f));
+    const bad = [];
+    if ((v.name || '').trim().length < 2) bad.push('name');
+    if ((v.phone || '').replace(/\D/g, '').length < 8) bad.push('phone');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) bad.push('email');
+    f.querySelectorAll('.f').forEach(l => l.classList.toggle('err', bad.includes(l.querySelector('input,textarea').name)));
+    if (bad.length) { $('msg').textContent = 'Συμπλήρωσε σωστά τα πεδία με *.'; return; }
+    $('msg').textContent = ''; $('go').disabled = true; $('go').textContent = 'Αποστολή...';
+    try {
+      const r = await fetch(`${API}/book`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...v, type: st.type, date: st.date, start: st.start, assistant: st.assistant }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) {
+        $('doneCard').innerHTML = `<b>${prettyDate(st.date)}</b><br>${TYPES[st.type].label}<br>${st.start} – ${endOf(st.start)}${st.assistant ? '<br>Με βοηθό φωτογράφου' : ''}<br>Σύνολο: <b>${total()}€</b> + ΦΠΑ`;
+        st.step = 3; sync(); window.scrollTo(0, 0); return;
+      }
+      if (d.error === 'taken') {
+        delete busyCache[st.date.slice(0, 7)];
+        st.step = 1; st.start = null; sync(); await renderCal();
+        $('range').innerHTML = '<span style="color:#c0392b">Η ώρα μόλις κλείστηκε από κάποιον άλλο. Διάλεξε άλλη.</span>';
+        return;
+      }
+      $('msg').textContent = d.error === 'rate_limited' ? 'Έγιναν πολλά αιτήματα. Δοκίμασε ξανά σε λίγο ή πάρε μας τηλέφωνο.'
+        : d.error === 'not_configured' ? 'Οι online κρατήσεις δεν είναι ακόμα ενεργές. Πάρε μας τηλέφωνο στο 210 962 7575.'
+        : 'Κάτι πήγε στραβά. Δοκίμασε ξανά ή πάρε μας τηλέφωνο στο 210 962 7575.';
+    } catch (e) {
+      $('msg').textContent = 'Δεν υπάρχει σύνδεση. Δοκίμασε ξανά.';
+    }
+    sync();
+  };
+
+  renderCal(); sync();
+})();
+</script>
+</body>
+</html>
