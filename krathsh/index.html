@@ -128,6 +128,8 @@
 
   a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
   a.btn { text-decoration: none; }
+  body.embed .side .logo { pointer-events: none; }
+  @media (max-width: 860px) { body.embed .side { padding-right: 64px; } }
   [hidden] { display: none !important; }
 
   @media (max-width: 1100px) {
@@ -237,7 +239,7 @@
         <div class="card" id="doneCard"></div>
         <p>Κρατήσαμε την ώρα για σένα. Θα σου απαντήσουμε την ίδια μέρα για να επιβεβαιώσουμε και να σου στείλουμε τα στοιχεία για την προκαταβολή.</p>
         <p>Για ό,τι χρειαστείς, πάρε μας στο <a href="tel:+302109627575">210 962 7575</a> ή στείλε μας στο Instagram.</p>
-        <p style="margin-top:28px"><a class="btn ghost" href="/">Πίσω στο site</a></p>
+        <p style="margin-top:28px"><a class="btn ghost" href="/" id="backSite">Πίσω στο site</a></p>
       </div>
     </section>
   </main>
@@ -406,7 +408,7 @@
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.ok) {
         $('doneCard').innerHTML = `<b>${prettyDate(st.date)}</b><br>${TYPES[st.type].label}<br>${st.start} – ${endOf(st.start)}${st.assistant ? '<br>Με βοηθό φωτογράφου' : ''}<br>Σύνολο: <b>${total()}€</b> + ΦΠΑ`;
-        st.step = 3; sync(); window.scrollTo(0, 0); return;
+        st.step = 3; sync(); window.scrollTo(0, 0); window.csgDone(); return;
       }
       if (d.error === 'taken') {
         delete busyCache[st.date.slice(0, 7)];
@@ -422,6 +424,13 @@
     }
     sync();
   };
+
+  const EMBED = new URLSearchParams(location.search).has('embed') && window.parent !== window;
+  if (EMBED) {
+    document.body.classList.add('embed');
+    $('backSite').onclick = e => { e.preventDefault(); parent.postMessage({ csg: 'close' }, location.origin); };
+  }
+  window.csgDone = () => { if (EMBED) parent.postMessage({ csg: 'done' }, location.origin); };
 
   renderCal(); sync();
 })();

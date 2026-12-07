@@ -827,6 +827,14 @@
     display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
   }
+  .booking-modal { max-width: 1240px; height: 88vh; max-height: 88vh; padding: 0 !important; overflow: hidden; }
+  .booking-modal iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .booking-modal .modal-close { top: 14px; right: 14px; z-index: 2; background: #fff; color: #1a1a1a; }
+  @media (max-width: 860px) {
+    #bookingModal { padding: 0; }
+    .booking-modal { height: 100%; max-height: 100%; border-radius: 0; border: 0; }
+    .booking-modal .modal-close { top: 22px; right: 14px; width: 36px; height: 36px; }
+  }
   .modal-close:hover { background: var(--green); color: #1a1a1a; border-color: var(--green); }
   .modal h2 {
     font-family: 'Playfair Display', serif;
@@ -880,7 +888,7 @@
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
       </button>
-      <a href="/krathsh/" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
+      <a href="/krathsh/" class="nav-cta" onclick="openBooking();if(window.closeMobileMenu)closeMobileMenu();return false;" data-i18n="nav.book">Κάνε κράτηση</a>
       <button class="icon-btn burger-btn" id="burgerBtn" aria-label="Open menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="3" y1="7" x2="21" y2="7"></line>
@@ -924,7 +932,7 @@
     <a href="#" onclick="openModal('rulesModal');closeMobileMenu();return false;" data-i18n="footer.rules">Κανόνες studio</a>
   </nav>
   <div class="mobile-menu-footer">
-    <a href="/krathsh/" class="nav-cta" data-i18n="nav.book">Κάνε κράτηση</a>
+    <a href="/krathsh/" class="nav-cta" onclick="openBooking();if(window.closeMobileMenu)closeMobileMenu();return false;" data-i18n="nav.book">Κάνε κράτηση</a>
     <div class="mobile-menu-contact">
       <a href="tel:+302109627575">+30 210 962 7575</a>
       <a href="mailto:creativestudioglyfada@gmail.com">creativestudioglyfada@gmail.com</a>
@@ -1563,6 +1571,15 @@
 </footer>
 
 <!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this)closeModal('bookingModal')">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <iframe id="bookingFrame" title="Κράτηση"></iframe>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this)closeModal('aboutModal')">
   <div class="modal">
     <button class="modal-close" onclick="closeModal('aboutModal')" aria-label="Close">
@@ -1843,6 +1860,18 @@
     document.getElementById(id).classList.remove('open');
     document.body.style.overflow = '';
   };
+  // Booking modal (iframe of /krathsh/)
+  let bookingDone = false;
+  window.openBooking = () => {
+    const f = document.getElementById('bookingFrame');
+    if (!f.src || bookingDone) { f.src = '/krathsh/?embed=1'; bookingDone = false; }
+    openModal('bookingModal');
+  };
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || !e.data.csg) return;
+    if (e.data.csg === 'close') closeModal('bookingModal');
+    if (e.data.csg === 'done') bookingDone = true;
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
