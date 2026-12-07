@@ -655,6 +655,19 @@
   }
   .ig-tile:hover .ig-tile-overlay { opacity: 1; }
   .ig-tile-overlay svg { color: white; }
+  .ig-cta {
+    max-width: 720px; margin: 0 auto; text-align: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    padding: 48px 32px;
+  }
+  .ig-cta .section-lead { margin-left: auto; margin-right: auto; max-width: 540px; }
+  .ig-cta-icon {
+    width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  }
+  .ig-cta-handle { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+  @media (max-width: 540px) { .ig-cta { padding: 36px 20px; } }
   .ig-footnote { text-align: center; margin-top: 30px; font-size: 13px; color: var(--text-subtle); }
 
   /* FAQ */
@@ -1308,37 +1321,16 @@
 <!-- INSTAGRAM -->
 <section id="instagram">
   <div class="container">
-    <div class="instagram-head">
-      <div>
-        <span class="eyebrow">Backstage</span>
-        <h2 class="section-title" data-i18n="ig.title">Από το Instagram μας.</h2>
-        <p class="section-lead" style="margin-bottom: 0;" data-i18n="ig.lead">Οι τελευταίες μας φωτογραφίες και stories.</p>
+    <div class="ig-cta reveal">
+      <div class="ig-cta-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
       </div>
-      <div class="right-side">
-        <span class="ig-live-dot"></span>
-        <span class="ig-live-text">Live</span>
-        <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-handle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-          @creativestudioglyfada
-        </a>
-      </div>
+      <span class="eyebrow">Instagram</span>
+      <h2 class="section-title" data-i18n="ig.title">Δες τις τελευταίες δουλειές μας.</h2>
+      <p class="section-lead" data-i18n="ig.lead">Στο Instagram ανεβάζουμε τις παραγωγές που γίνονται στο studio και το backstage τους, για να δεις πώς στήνεται κάθε shoot. Κάνε follow για να τα βλέπεις πρώτος.</p>
+      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ig.follow">Follow στο Instagram</a>
+      <p class="ig-cta-handle">@creativestudioglyfada</p>
     </div>
-    <div class="ig-grid">
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="prop-sun-1.jpg" alt="Daylight terrace prop με φυσικό φως" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="prop-sun-3.jpg" alt="Outdoor daylight prop" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="prop-2.jpg" alt="Studio props — μανεκέν σε λευκό φόντο" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="daylight.jpg" alt="Daylight terrace με κυκλαδίτικη αισθητική" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="photo-2.jpg" alt="Make-up station με φωτισμό ηθοποιού" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="prop-sun-4.jpg" alt="Prop styling στο daylight terrace" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal"><img src="photo-1.jpg" alt="Studio interior with white cyclorama" loading="lazy"><div class="ig-tile-overlay"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div></a>
-      <a href="https://www.instagram.com/creativestudioglyfada/" target="_blank" rel="noopener" class="ig-tile reveal" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); display: flex; align-items: center; justify-content: center;">
-        <div style="color: white; text-align: center; padding: 20px;">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 10px;"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          <div style="font-weight: 600; font-size: 13px;" data-i18n="ig.seeAll">Δες όλα τα posts</div>
-        </div>
-      </a>
-    </div>
-    <p class="ig-footnote" data-i18n="ig.footnote">Follow us για να βλέπεις πρώτος τα backstage μας.</p>
   </div>
 </section>
 
@@ -1665,7 +1657,7 @@
       "reviews.cta.title": "Shot with us?",
       "reviews.cta.lead": "Your opinion matters. Leave a Google review — it really helps us.",
       "reviews.cta.btn": "Write a Google review",
-      "ig.title": "From our Instagram.", "ig.lead": "Our latest photos and stories.",
+      "ig.title": "See our latest work.", "ig.lead": "On Instagram we post the productions shot at the studio and their backstage, so you can see how each shoot comes together. Follow us to see them first.", "ig.follow": "Follow on Instagram",
       "ig.seeAll": "See all posts", "ig.footnote": "Follow us to see our backstage first.",
       "faq.eyebrow": "FAQ", "faq.title": "Before you book.", "faq.lead": "Missing something? Drop us a line. We reply same day.",
       "faq.q1": "What's included in the booking?",
