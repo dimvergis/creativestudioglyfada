@@ -526,6 +526,10 @@
   .access-info svg { flex-shrink: 0; }
   .access-info p { font-size: 14px; color: rgba(255,255,255,0.85); }
   .access-info strong { color: var(--green); }
+  #pricing .access-info { background: var(--surface); border-color: var(--border); margin-top: 32px; }
+  #pricing .access-info p { color: var(--text-muted); }
+  #pricing .access-info strong { color: var(--text); }
+  .light-schedule .light-grid { margin-bottom: 0; }
   @media (max-width: 540px) { .access-info { flex-direction: column; text-align: center; } }
 
   /* REVIEWS */
@@ -1110,6 +1114,14 @@
         <p class="price-note" data-i18n="pricing.card2.note">Διατίθεται μόνο ως ολοήμερη κράτηση. Περιλαμβάνεται η χρήση του εσωτερικού χώρου.</p>
       </div>
     </div>
+    <div class="access-info">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <p data-i18n-html="light.access"><strong>Καλό είναι να ξέρεις:</strong> Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο.</p>
+    </div>
   </div>
 </section>
 
@@ -1210,14 +1222,6 @@
         <div class="light-time">17:00 +</div>
         <p class="light-desc" data-i18n="light.slot3">Απαλό, διάχυτο φως χωρίς άμεση ηλιοφάνεια.</p>
       </div>
-    </div>
-    <div class="access-info">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="8" x2="12" y2="12"></line>
-        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-      </svg>
-      <p data-i18n-html="light.access"><strong>Καλό είναι να ξέρεις:</strong> Το studio βρίσκεται στον 1ο όροφο και ο εξωτερικός χώρος (daylight) στον 3ο.</p>
     </div>
   </div>
 </section>
