@@ -751,6 +751,7 @@
     padding: 12px 14px; width: 100%; -webkit-appearance: none; appearance: none;
   }
   .bf-field select { background-image: linear-gradient(45deg, transparent 50%, #1a1a1a 50%), linear-gradient(135deg, #1a1a1a 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+  .bf-field textarea { resize: none; overflow: hidden; width: 100%; max-width: 100%; min-height: 84px; field-sizing: content; }
   .bf-field input:focus, .bf-field select:focus, .bf-field textarea:focus { outline: 2px solid var(--green); border-color: transparent; }
   .bf-field input.bf-invalid { border-color: #d9534f; }
   .bf-check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; align-self: end; padding-bottom: 12px; }
@@ -1961,6 +1962,12 @@
   }
 
 
+
+  // Auto-grow notes textarea
+  document.querySelectorAll('.bf-field textarea').forEach(t => {
+    const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+    t.addEventListener('input', fit);
+  });
   // Backstage reels from Instagram (via csg-instagram worker)
   (function () {
     const strip = document.getElementById('reelsStrip');
