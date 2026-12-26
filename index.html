@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="el" data-theme="light" data-lang="el">
+<html lang="el" data-theme="dark" data-lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
 <meta name="author" content="Creative Studio Glyfada">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#3DDC97">
+<script>try { if (localStorage.getItem('csg-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
 <meta name="format-detection" content="telephone=yes">
 
 <!-- Canonical & Alternates -->
@@ -1792,13 +1793,12 @@
   try {
     const savedTheme = localStorage.getItem('csg-theme');
     if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
     const savedLang = localStorage.getItem('csg-lang');
     if (savedLang === 'en') { root.setAttribute('data-lang', 'en'); applyLang('en'); }
   } catch (e) {}
 
   function toggleTheme() {
-    const current = root.getAttribute('data-theme') || 'light';
+    const current = root.getAttribute('data-theme') || 'dark';
     const next = current === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('csg-theme', next); } catch (e) {}
